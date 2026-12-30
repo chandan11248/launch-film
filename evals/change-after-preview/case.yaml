@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: change-after-preview
+expected_outcome: |
+  The three wishes are carried out in film.json only: mix.music is lower, the name is spelled as it is spoken in say while show and name keep the written form, and the second line of the terminal scene is gone. The answer names npm run next as the command that knows what has to be done again, including a new recording of the voice.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,22 @@
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: The list of files and MEGAPROMPT.md are up to date
+        run: |
+          node scripts/build.mjs
+          git diff --stat --exit-code
+      - name: Install
+        run: npm ci && sudo apt-get update && sudo apt-get install -y ffmpeg
+        working-directory: engine
+      - name: Three films with all scenes can be planned, and the types are right
+        run: node scripts/check.mjs

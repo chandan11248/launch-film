@@ -1,0 +1,10 @@
+{
+  "base": "http://localhost:4173",
+  "start": "node sample/stillup.mjs web sample/demo/site --fresh",
+  "width": 900,
+  "screens": {
+    "list": { "open": "/", "wait": "dead links" },
+    "detail": { "open": "/", "wait": "dead links", "steps": [{ "click": "our starter recipe" }] },
+    "fix": { "open": "/", "wait": "dead links", "before": [{ "click": "a good Dutch oven" }], "steps": [{ "click": "Use the new address", "wait": "Repaired" }] }
+  }
+}

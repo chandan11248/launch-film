@@ -1,0 +1,34 @@
+{
+  "name": "SQLift",
+  "url": "sqlift.example",
+  "accent": "#3f7fe0",
+  "music": "autofahren",
+  "hook": {
+    "page": { "kind": "code", "brand": "orders.sql", "title": ["The query", "that took", "all night"], "date": "0.2 s", "after": "9 hours", "source": "illustration" },
+    "copies": 300,
+    "lines": [
+      { "do": "page", "say": "You write a query.", "show": ["You write", "a query."] },
+      { "do": "page", "say": "It is fast, so it is copied.", "show": ["It is fast."] },
+      { "do": "many", "say": "Into every report, every page, every job.", "show": "Into every report." },
+      { "do": "time", "say": "Then the table grows..." },
+      { "do": "strike", "say": "and everything waits." },
+      { "do": "question", "say": "Which one is it?", "show": "Which one is it?" }
+    ]
+  },
+  "terminal": {
+    "recording": "scan",
+    "lines": [
+      { "do": "type", "say": "This is SQLift.", "show": "This is *SQLift.*" },
+      { "do": "wide", "say": "It has many options, and it supports a lot of different databases.", "show": ["Many options.", "Many databases."] },
+      { "do": "mark", "text": "orders.sql:14", "say": "This is the slow one.", "show": "The slow one." },
+      { "do": "type", "say": "Now look at it.", "show": "Now look at it." }
+    ]
+  },
+  "room": {
+    "lines": [
+      { "do": "screen", "screen": "plan", "say": "SQLift shows you where the time goes.", "show": "Where the time goes." },
+      { "do": "screen", "screen": "fix", "say": "And it writes the index for you.", "show": "It writes the index." }
+    ]
+  },
+  "end": { "lines": [{ "do": "name", "say": "SQLift." }, { "do": "tagline", "say": "Queries that keep up.", "show": "Queries that keep up." }] }
+}

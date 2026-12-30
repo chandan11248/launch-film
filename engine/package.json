@@ -1,0 +1,66 @@
+{
+  "name": "launch-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "The program behind /film: one sentence in, a finished motion graphics film out.",
+  "scripts": {
+    "next": "node tools/next.mjs",
+    "example": "node tools/example.mjs",
+    "doctor": "node tools/doctor.mjs",
+    "record": "node tools/record.mjs",
+    "screen": "node tools/screen.mjs",
+    "shots": "node tools/shots.mjs",
+    "voice": "node tools/voice.mjs",
+    "find": "node tools/find.mjs",
+    "read": "node tools/read.mjs",
+    "things": "node tools/things.mjs",
+    "photo": "node tools/photo.mjs",
+    "colour": "node tools/colour.mjs",
+    "color": "node tools/colour.mjs",
+    "draft": "node tools/draft.mjs",
+    "script": "node tools/script.mjs",
+    "set": "node tools/set.mjs",
+    "plan": "node tools/plan.mjs",
+    "look": "node tools/render.mjs look",
+    "music": "node tools/music.mjs",
+    "sound": "node tools/sound.mjs",
+    "preview": "node tools/render.mjs preview",
+    "film": "node tools/render.mjs film",
+    "verify": "node tools/verify.mjs",
+    "studio": "remotion studio src/index.tsx",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/literata": "5.3.0",
+    "@fontsource-variable/outfit": "5.3.0",
+    "@remotion/bundler": "4.0.545",
+    "@remotion/cli": "4.0.545",
+    "@remotion/paths": "4.0.545",
+    "@remotion/renderer": "4.0.545",
+    "@xterm/headless": "6.0.0",
+    "esbuild": "0.28.1",
+    "fontkit": "3.1.1",
+    "playwright-core": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.545",
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.0",
+    "@types/three": "0.186.0",
+    "typescript": "5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

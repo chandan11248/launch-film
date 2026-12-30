@@ -1,0 +1,11 @@
+{
+  "check": {
+    "folder": "sample/demo",
+    "prompt": "~/my-website $",
+    "setup": ["export PATH=\"$PWD:$PATH\"", "rm -rf site && stillup new site"],
+    "steps": [
+      { "type": "stillup check site", "until": "nothing like it was found", "timeout": 20 },
+      { "type": "stillup web site", "until": "is open at", "timeout": 20 }
+    ]
+  }
+}

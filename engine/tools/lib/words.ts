@@ -1,0 +1,22 @@
+// Proposals in plain English for the messages: a shorter text for the screen, numbers as they are spoken, a title in lines.
+const split = (s: string) => s.replace(/\*/g, '').trim().split(/\s+/).filter(Boolean);
+const BREAK = /^(that|which|and|so|because|when|who|with|for|in|from|while|until|where|if|but|or|as|without|into|of|on|at|by)$/i, HANGS = /^(an?|the|to|of|in|on|at|by|for|with|from|into|onto|over|under|about|and|or|but|so|than|then|as|if|that|which|who|how|what|where|when|why|is|are|was|were|be|been|has|have|had|do|does|can|could|will|would|should|may|might|must|its?|your|our|their|his|her|my|this|these|those|no|not|very|more|most|many|much|every|each|all|see|get|make|let|want|wants|need|needs|like|help|helps|able|going|you|try|there|nobody|somebody|anybody|else)$/i;
+/** The beginning of a sentence up to a natural break, at most so many words and letters. It never ends in the middle of a thought ("to see how"). */
+export const short = (s: string, most = 7, letters = 60): string => {
+  const w = split(s), long = (n: number) => w.slice(0, n).join(' ').replace(/[,;:.!?…]+$/, '').length, hangs = (n: number) => n < w.length && HANGS.test(w[n - 1]); let cut = 0;
+  for (let i = 2; i <= Math.min(w.length, most) && long(i) <= letters; i++) if (i === w.length || /[,;:.!?]$/.test(w[i - 1]) || (i > 2 && !hangs(i) && (BREAK.test(w[i]) || (!cut && /^to$/i.test(w[i]))))) cut = i;
+  for (let i = Math.min(most, w.length); !cut && i > 1; i--) if (long(i) <= letters && !hangs(i)) cut = i;
+  for (let i = Math.min(most, w.length); !cut && i > 0; i--) if (long(i) <= letters) cut = i;
+  return `${w.slice(0, Math.max(1, cut)).join(' ').replace(/[,;:.!?…]+$/, '')}${/\?\s*$/.test(s) && cut === w.length ? '?' : '.'}`;
+};
+const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '), TENS = '  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+const small = (n: number): string => (n < 20 ? ONES[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? `-${ONES[n % 10]}` : '') : `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ` and ${small(n % 100)}` : ''}`);
+const whole = (n: number): string => { for (const [k, name] of [[1e9, 'billion'], [1e6, 'million'], [1e3, 'thousand']] as const) if (n >= k) { const rest = n % k; return `${whole(Math.floor(n / k))} ${name}${rest ? `${rest < 100 ? ' and' : ''} ${whole(rest)}` : ''}`; } return small(n); };
+const WHEN = /^(in|since|from|until|till|by|to|of|before|after|years?|and|or|between|around|during|late|early|spring|summer|autumn|fall|winter|january|february|march|april|may|june|july|august|september|october|november|december)$/i, GOES_ON = /^(and|or|to|until|till|but|by|on|at|in|with|when|was|is|were|has|had|the|an?|it|we|they|he|she|you|i|there|this|that|its?|our|your|their|my|his|her|one|nobody|everybody|everything|nothing|something|alone)$/i;
+/** Four digits are a year only where a year stands: "in 2020", "since 1998,", "the 2020 paper"; but "1520 rows" is a number. */
+const isYear = (n: number, before: string, after: string) => { const p = /(\p{L}+)\W*$/u.exec(before)?.[1], q = /^\s+(\p{L}+)/u.exec(after)?.[1]; return n > 1499 && n < 2100 && n !== 2000 && (((!p || !q || WHEN.test(p)) && (!q || GOES_ON.test(q))) || (!!p && !!q && /^(the|an?|this|that|its|our|your|their)$/i.test(p) && !/s$|^(people|data)$/i.test(q))); };
+/** Digits as one speaks them: 1,240 is a number, 2020 is a year, 1.5 has a point. */
+export const aloud = (s: string): string => s.replace(/(\d[\d,]*)(\.\d+)?(\s?%)?/g, (all, a: string, b: string | undefined, c: string | undefined, at: number) => { const n = +a.replace(/,/g, ''), end = /,$/.test(a) ? ',' : ''; if (!Number.isFinite(n) || n >= 1e12) return all;
+  const year = !b && !c && /^\d{4},?$/.test(a) && isYear(n, s.slice(0, at), end + s.slice(at + all.length)), said = year ? `${small(Math.floor(n / 100))} ${n % 100 ? (n % 100 < 10 ? `oh ${ONES[n % 100]}` : small(n % 100)) : 'hundred'}` : whole(n) + (b ? ` point ${[...b.slice(1)].map((d) => ONES[+d]).join(' ')}` : ''); return `${said}${c ? ' percent' : ''}${end}`; }).replace(/^\p{Ll}/u, (x) => x.toUpperCase());
+/** A title broken into lines of at most 24 letters. */
+export const lines = (title: string[]): string[] => { const out: string[] = []; for (const w of split(title.join(' '))) { const l = out[out.length - 1]; if (l !== undefined && (l + ' ' + w).length <= 24) out[out.length - 1] = `${l} ${w}`; else out.push(w); } return out.slice(0, 4); };

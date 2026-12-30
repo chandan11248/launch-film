@@ -1,0 +1,38 @@
+{
+  "name": "Stillup",
+  "url": "stillup.example",
+  "accent": "#2f9e6e",
+  "music": "autofahren",
+  "voice": { "seeds": [11, 23, 59, 97] },
+  "hook": {
+    "page": { "kind": "article", "brand": "The Home Baker", "title": ["Sourdough", "at home,", "step by step"], "small": "A guide in eleven steps", "date": "Online", "after": "Not found", "source": "illustration" },
+    "copies": 320,
+    "lines": [
+      { "do": "page", "say": "You write a guide.", "show": ["You write", "a guide."] },
+      { "do": "page", "say": "People love it, and they link to it.", "show": ["People", "link to it."] },
+      { "do": "many", "say": "Page after page, it spreads across the web.", "show": "Page after page." },
+      { "do": "time", "say": "Then one day it moves..." },
+      { "do": "strike", "say": "and every link is dead.", "on": "dead" },
+      { "do": "question", "say": "Who is going to tell you?", "show": ["Who is going", "to tell you?"] }
+    ]
+  },
+  "terminal": {
+    "recording": "check",
+    "lines": [
+      { "do": "type", "say": "This is Stillup.", "show": "This is *Stillup.*" },
+      { "do": "wide", "say": "It opens every page of your site, and follows every link.", "show": ["It follows", "every link", "on your site."], "note": "A real run on an example site." },
+      { "do": "mark", "text": "3 dead links", "say": "These three are dead.", "show": "Three are *dead.*" },
+      { "do": "mark", "text": "/recipes/sourdough-starter.html", "say": "And it knows where they went.", "show": "Found again." },
+      { "do": "type", "say": "Want to see them?", "show": "Want to see them?" }
+    ]
+  },
+  "room": {
+    "lines": [
+      { "do": "screen", "screen": "list", "say": "Every dead link, in one quiet list.", "show": "Every dead link, in one list." },
+      { "do": "screen", "screen": "detail", "say": "Open one, and see where it broke.", "show": "See where it broke." },
+      { "do": "screen", "screen": "fix", "say": "Then repair it, with a single click.", "show": "Repair it with one click.", "on": "click" }
+    ]
+  },
+  "end": { "lines": [{ "do": "name", "say": "Stillup." }, { "do": "tagline", "say": "Links that still work.", "show": "Links that still work." }] },
+  "facts": [{ "claim": "3 dead links", "source": "printed by: stillup check site (the example site in sample/)" }]
+}

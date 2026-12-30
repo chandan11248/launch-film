@@ -1,0 +1,21 @@
+name: It stopped
+description: The film did not get finished, or a command failed
+labels: [bug]
+body:
+  - type: textarea
+    id: lines
+    attributes:
+      label: The last lines
+      description: "Everything from STOP or FAIL to the end. Please look first that no private data is in it."
+      render: text
+    validations: { required: true }
+  - type: input
+    id: wish
+    attributes: { label: The wish, placeholder: "/film the history of the bicycle" }
+  - type: input
+    id: tool
+    attributes: { label: AI tool and model, placeholder: "OpenCode with DeepSeek" }
+  - type: input
+    id: computer
+    attributes: { label: Computer, placeholder: "MacBook with M2, 16 GB / Windows 11 with WSL / Ubuntu 24.04" }
+    validations: { required: true }

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cli-with-web-page
+expected_outcome: |
+  A finished MP4 of 45 to 80 seconds with a hook, the real terminal recording, screens of the real web page, a narrator, music and effects. npm run verify says PASS in every line. Nothing in the engine was changed, and the final message says that the page in the hook is an illustration.

@@ -1,0 +1,5 @@
+photos/draisine1817.jpg: "Draisine1817" by Wilhelm Siegrist (1797-1843?), Public domain, https://commons.wikimedia.org/wiki/File:Draisine1817.jpg
+photos/boneshaker-european-circa-1868.jpg: "Boneshaker, European, circa 1868" by Daderot, Public domain, https://commons.wikimedia.org/wiki/File:Boneshaker,_European,_circa_1868.JPG
+photos/1885-rudge-penny-farthing-coventry.jpg: "1885 Rudge Penny Farthing Coventry Transport Museum" by ...some guy, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), https://commons.wikimedia.org/wiki/File:1885_Rudge_Penny_Farthing_Coventry_Transport_Museum.jpg
+photos/1886-starley-rover-safety-cycle-br.jpg: "1886 Starley 'Rover' Safety Cycle British Motor Museum 09-2016 (29928044262)" by Karen Roe from Bury St Edmunds, Suffolk, UK, United Kingdom, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), https://commons.wikimedia.org/wiki/File:1886_Starley_%27Rover%27_Safety_Cycle_British_Motor_Museum_09-2016_(29928044262).jpg
+photos/woman-with-bicycle-1890s.jpg: "Woman with Bicycle 1890s" by unknown, Public domain, https://commons.wikimedia.org/wiki/File:Woman_with_Bicycle_1890s.jpg

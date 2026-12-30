@@ -1,0 +1,11 @@
+name: An idea
+description: A scene, a look, a kind of film that is missing
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What should one be able to see or do? }
+    validations: { required: true }
+  - type: input
+    id: wish
+    attributes: { label: A wish for which it would be used, placeholder: "/film ..." }

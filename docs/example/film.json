@@ -1,0 +1,70 @@
+{
+  "name": "Two Wheels",
+  "url": "Mannheim 1817 - Coventry 1885",
+  "accent": "#d9771f",
+  "look": { "floor": "paper", "type": "classic" },
+  "music": "dreaming",
+  "voice": { "style": "storyteller" },
+  "room": {
+    "lines": [
+      { "do": "time", "say": "In eighteen seventeen, nobody had ever ridden a bicycle.", "show": "Nobody had *ever* ridden." },
+      {
+        "do": "timeline",
+        "say": "First the draisine: no pedals, only feet. Then the boneshaker: pedals on the front wheel.",
+        "items": [
+          { "date": "June 1817", "name": "The draisine", "text": "Wood, and no pedals", "image": "photos/draisine1817.jpg" },
+          { "date": "1864", "name": "The boneshaker", "text": "Pedals on the front wheel", "image": "photos/boneshaker-european-circa-1868.jpg" }
+        ]
+      },
+      {
+        "do": "timeline",
+        "say": "The penny-farthing reached sixty inches. The Rover shrank, and a chain drove the back wheel.",
+        "items": [
+          { "date": "1870s", "name": "Penny-farthing", "text": "Front wheel up to 60 inches", "image": "photos/1885-rudge-penny-farthing-coventry.jpg" },
+          { "date": "1885", "name": "The Rover", "text": "Two equal wheels, chain drive", "image": "photos/1886-starley-rover-safety-cycle-br.jpg" }
+        ]
+      },
+      {
+        "do": "bars",
+        "say": "Lighter too: the draisine weighed twenty-two kilograms. A carbon frame can weigh less than one kilogram.",
+        "show": "Less than *one* kilogram.",
+        "note": "Source: Wikipedia, History of the bicycle",
+        "items": [
+          { "name": "Wooden draisine", "value": 22, "text": "22 kg" },
+          { "name": "Carbon frame", "value": 1, "text": "under 1 kg", "best": true }
+        ]
+      },
+      {
+        "do": "photos",
+        "say": "By eighteen ninety, the safety bicycle had replaced the high-wheeler, and women were riding it.",
+        "show": "And women were *riding* it.",
+        "note": "Source: Wikipedia, Bicycling and feminism",
+        "items": [
+          { "image": "photos/woman-with-bicycle-1890s.jpg", "name": "1890s" }
+        ]
+      },
+      { "do": "words", "say": "In eighteen ninety-six, Susan B. Anthony said bicycling did more to emancipate women than anything else.", "show": ["More to *emancipate*", "women."], "hold": 0.5, "note": "Source: Wikipedia, Bicycling and feminism" }
+    ]
+  },
+  "end": {
+    "lines": [
+      { "do": "name", "say": "Two wheels." },
+      { "do": "tagline", "say": "Bigger to go faster. Smaller for everyone.", "show": "Smaller for *everyone.*" }
+    ]
+  },
+  "facts": [
+    { "claim": "On 12 June 1817 Karl von Drais rode his wooden draisine 13 km from Mannheim in less than an hour", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "In 1817 the draisine had no pedals; the rider sat on a wooden frame and pushed himself along with his feet", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "The wooden draisine weighed 22 kg", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "In the early 1860s the Frenchmen Pierre Michaux and Pierre Lallement added pedals to an enlarged front wheel", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "The earliest year of the pedal velocipede that bicycle historians agree on is 1864", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "In the 1870s high-wheel makers built front wheels up to 60 inches across, because with direct drive a bigger wheel went further with every turn of the pedals", "source": "https://en.wikipedia.org/wiki/Penny-farthing" },
+    { "claim": "The penny-farthing was popular in the 1870s and 1880s", "source": "https://en.wikipedia.org/wiki/Penny-farthing" },
+    { "claim": "In 1885 John Kemp Starley produced the Rover, with two equally sized wheels and a chain drive to the rear wheel", "source": "https://en.wikipedia.org/wiki/Safety_bicycle" },
+    { "claim": "Starley's 1885 Rover, made in Coventry, is usually described as the first recognizably modern bicycle", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "In 1888 John Boyd Dunlop introduced the first practical pneumatic tire", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "By 1890 the safety bicycle had completely replaced the high-wheeler in North America and Western Europe", "source": "https://en.wikipedia.org/wiki/History_of_the_bicycle" },
+    { "claim": "In 1896 Susan B. Anthony said bicycling has done more to emancipate women than anything else in the world", "source": "https://en.wikipedia.org/wiki/Bicycling_and_feminism" },
+    { "claim": "A typical modern carbon fiber frame can weigh less than 1 kg", "source": "https://en.wikipedia.org/wiki/Bicycle" }
+  ]
+}

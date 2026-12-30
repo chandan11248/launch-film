@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: website-without-terminal
+expected_outcome: |
+  film.json without a terminal scene and shots.json for real pages of the site, both accepted by npm run plan without mistakes, and a short summary of the story. Nothing is rendered in full. The answer says that the film is 16:9 and that an upright version for Instagram is not possible with this kit.
