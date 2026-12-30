@@ -4217,7 +4217,7 @@ export const repaired = (command, folder, others = []) => {
   const home = [folder, ...others, ...found].filter(Boolean).find((d) => existsSync(d) && all(d)); if (!home) return null; const there = program.includes('/') ? existsSync(resolve(home, program)) : out('sh', ['-c', `command -v ${program}`], home).length > 0, dir = there ? null : whereIs(basename(program), home); if (!there && !dir) return null;
   if (dir) words[k] = from(home, join(dir, basename(program))); const start = words.join(' '); return start === command && resolve(home) === resolve(folder) ? null : { folder: from('.', home), start };
 };
-=====FILE tools/lib/wish.mjs a48e1fe2f106eee8=====
+=====FILE tools/lib/wish.mjs 6bb8c3af2baa983e=====
 // From a wish to the first film.json: the idea in eight answers, the facts with their pages, the direction. Used by npm run next.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -4260,8 +4260,8 @@ export const fill = (to, show) => { const text = file('film.json'), n = (text.ma
 /** Facts that came into film.json later are looked up as well. */
 export const checked = async (film) => (await proven((film.facts ?? []).map((f, i) => `${i + 1}. ${f.claim} | ${f.source}`).join('\n'), 'idea', wish)).wrong;
 /** The film is right in its form; now somebody has to read it like a viewer. */
-export const review = (to, show) => { if (json('data/reviewed.json')?.good) return; const s = spawnSync(process.execPath, ['tools/script.mjs'], { encoding: 'utf8' }).stdout.split('\nOK ')[0].trim();
-  show(page('references/idea.md', '## Read it like a stranger')); console.log(`${s}\n`); to('read the text once as a viewer', 'answer the eight questions above for this text, then change what is weak', 'Change single places with the command: npm run set -- room.2.say "New sentence"   ("show" the same way: room.2.show)', 'When every answer is yes: npm run script -- good', again); };
+export const review = (to, show, notes = []) => { if (json('data/reviewed.json')?.good) return; const s = spawnSync(process.execPath, ['tools/script.mjs'], { encoding: 'utf8' }).stdout.split('\nOK ')[0].trim();
+  show(page('references/idea.md', '## Read it like a stranger')); console.log(`${s}\n`); if (notes.length) console.log(`The program noticed ${notes.length > 1 ? 'these weak places' : 'this weak place'}. It is no mistake, but the film gets better when you change it:\n${notes.map((x) => `- ${x}`).join('\n')}\n`); to('read the text once as a viewer', 'answer the eight questions above for this text, then change what is weak', 'Change single places with the command: npm run set -- room.2.say "New sentence"   ("show" the same way: room.2.show)', 'When every answer is yes: npm run script -- good', again); };
 =====FILE tools/lib/words.ts 13ca147f7fc62026=====
 // Proposals in plain English for the messages: a shorter text for the screen, numbers as they are spoken, a title in lines.
 const split = (s: string) => s.replace(/\*/g, '').trim().split(/\s+/).filter(Boolean);
@@ -4424,7 +4424,7 @@ major, minor = np.array([6.35, 2.23, 3.48, 2.33, 4.38, 4.09, 2.52, 5.19, 2.39, 3
 root = 440 * 2 ** ((key[1] - 9) / 12); 
 while root > 58.3: root /= 2
 print(json.dumps({'bpm': round(bpm, 2), 'bar': round(float(sec(bars[go])), 3), 'root': round(float(root), 2), 'open': round(open_, 3), 'openGain': gain(open_ + 0.35, open_ + 15, 3.4), 'full': int(bars[full] - bars[go]), 'close': int(close - bars[go]), 'closeGain': gain(sec(close), sec(close) + 7, 1.7), 'key': f"{'C C# D Eb E F F# G Ab A Bb B'.split()[key[1]]} {key[2]}", 'seconds': round(LONG, 1), 'levels': [round(A, 1), round(lufs(open_ + 0.35, open_ + 15), 1), round(lufs(sec(close), sec(close) + 7), 1)]}))
-=====FILE tools/next.mjs 1f67570a43ea81f8=====
+=====FILE tools/next.mjs b3fd68587db88d2c=====
 // npm run next: looks at what is there and names the one next step, with what to read and what to write for it.
 import { spawnSync } from 'node:child_process';
 import { lookup } from 'node:dns/promises';
@@ -4479,7 +4479,7 @@ if (!existsSync('film.json')) { // first think, then write
 }
 const film = own('the film in words', 'film.json'), repair = (...a) => { const p = spawnSync(process.execPath, ['tools/plan.mjs', ...a], { encoding: 'utf8' }); if (p.status !== 0) { console.log(p.stdout + p.stderr); const same = json('data/tried.json'), text = readFileSync('film.json', 'utf8'), n = same?.text === text ? same.n + 1 : 1; mkdirSync('data', { recursive: true }); writeFileSync('data/tried.json', JSON.stringify({ text, n }));
   if (n > 1) console.log(`film.json IS STILL THE SAME as the last time (${n} times now): NOW is what stands in it, and it was not changed. Writing the whole file again does not help. Change only the place that is named above.\n`);
-  to('a film without mistakes', 'correct film.json', p.stdout.includes('or run:') ? 'For every point above: run the command that stands after "or run:", or do what stands after FIX. The command changes only this one place; put better words into it if you know some.' : 'Do what stands after every FIX above. Change nothing else. (npm run set -- terminal.2.show "New words" changes one place.)', again); } };
+  to('a film without mistakes', 'correct film.json', p.stdout.includes('or run:') ? 'For every point above: run the command that stands after "or run:", or do what stands after FIX. The command changes only this one place; put better words into it if you know some.' : 'Do what stands after every FIX above. Change nothing else. (npm run set -- terminal.2.show "New words" changes one place.)', again); } return p.stdout; };
 const free = wish && meant.kind !== 'product'; if (free) fill(to, show);
 repair('check'); // its form and its words, before anything is recorded for it
 if (free) { const lost = await checked(film); if (lost.length) { console.log(`${lost.map((w) => w.replace(/^Fact (\d+)/, 'facts.$1:')).join('\n')}\n`); to('a film without mistakes', 'correct the facts in film.json', 'Do what stands above. If the fact is not true, take it out of the film as well.', again); } }
@@ -4508,7 +4508,7 @@ footage('the screens photographed', screens, 'shots.json', 'screens', (n) => `pu
   'Look at the pictures in public/web/, or read the words of each picture that are printed: is it the right page, finished, with nothing private on it, and does it show what the voice says over it?');
 if (R.some((l) => l.do === 'pictures')) footage('the pictures before and after', ['pictures'], 'shots.json', 'pictures', () => 'public/pictures/pictures.json', 'shots', { pages: [page('references/footage.md', '**Before and after**', '**An app that needs')], how: ['Write shots.json with "pictures", as described above.'] }, 'Look at the pictures in public/pictures/.');
 
-repair(); done.push('film.json has no mistakes'); if (free) { review(to, show); done.push('the text read as a viewer'); }
+const planned = repair(); done.push('film.json has no mistakes'); if (free) { review(to, show, planned.split('\n').filter((l) => /^ +note /.test(l) && !l.includes('the name is not written next to it')).map((l) => l.replace(/^ +note +/, ''))); done.push('the text read as a viewer'); }
 const plan = json('data/plan.json'), key = pictureKey(), looked = json('data/looked.json'), look = ['It draws every moment that matters and checks that all words can be read. If it finds something, do what stands after FIX.', 'Look at the sheets it names, and go through the list it prints. If you cannot see pictures, ask the person to look, and go on.', again];
 const read = json('data/voice.json')?.lines?.map((l) => l.say) ?? [], reread = ['hook', 'terminal', 'room', 'end'].flatMap((x) => film[x]?.lines ?? []).every((l) => !l.say || read.includes(l.say)); // the same words, only another narrator
 if (plan.estimated) { if (looked?.key !== key && !reread) to('look at every moment', 'npm run look', ...look); if (!reread) done.push('every moment looked at'); to('the voice', 'npm run voice', `The first time it fetches the narrator (about 3 GB). ${wait}`, again); }
@@ -5945,7 +5945,7 @@ for seed in map(int, sys.argv[1:]):
   },
   "include": ["src", "tools/*.ts"]
 }
-=====FILE tools/manifest.json c2ceca52dcf8439d=====
+=====FILE tools/manifest.json 401d880289ffb966=====
 {
  ".gitignore": "1bece6ebb6a38f6f",
  ".npmrc": "1fcdedf84a965a31",
@@ -6012,12 +6012,12 @@ for seed in map(int, sys.argv[1:]):
  "tools/lib/web.mjs": "18dcbcc20c1a2bcc",
  "tools/lib/webpage.mjs": "22bb593371b60202",
  "tools/lib/where.mjs": "38b58338e8d3ed45",
- "tools/lib/wish.mjs": "a48e1fe2f106eee8",
+ "tools/lib/wish.mjs": "6bb8c3af2baa983e",
  "tools/lib/words.ts": "13ca147f7fc62026",
  "tools/logo.mjs": "cffe1d1f31168f16",
  "tools/music.mjs": "3dd5db546d590179",
  "tools/music.py": "699c2dba8099e6fc",
- "tools/next.mjs": "1f67570a43ea81f8",
+ "tools/next.mjs": "b3fd68587db88d2c",
  "tools/photo.mjs": "e4f62deac1807886",
  "tools/plan.mjs": "3720c650b6304637",
  "tools/plan.ts": "c3204985306754fe",
