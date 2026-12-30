@@ -1299,14 +1299,14 @@ What sounds cheap: a whoosh on every move, a "ding" for every click, risers, boo
 | "Another voice." | another take, or another person in `voice.style`, or a real person |
 
 After a change of `mix` or `music`: `npm run next` does the rest. The picture is drawn again only if the length has changed.
-=====FILE .gitignore 6f12f5e0c7700e2c=====
+=====FILE .gitignore 1bece6ebb6a38f6f=====
 node_modules/
-data/
-out/
-voice/
-public/audio/
-public/music/
-public/sfx/
+/data/
+/out/
+/voice/
+/public/audio/
+/public/music/
+/public/sfx/
 =====FILE .npmrc 1fcdedf84a965a31=====
 # Only packages published before this day, so that an installation next year is the same as the one that was tested.
 before=2026-12-28
@@ -5945,9 +5945,9 @@ for seed in map(int, sys.argv[1:]):
   },
   "include": ["src", "tools/*.ts"]
 }
-=====FILE tools/manifest.json 5a7752a3d6a29325=====
+=====FILE tools/manifest.json c2ceca52dcf8439d=====
 {
- ".gitignore": "6f12f5e0c7700e2c",
+ ".gitignore": "1bece6ebb6a38f6f",
  ".npmrc": "1fcdedf84a965a31",
  "film.example.json": "fa62b3e04865c515",
  "package.json": "961674b1c0bceb51",
