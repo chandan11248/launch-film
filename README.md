@@ -1,6 +1,6 @@
 # /film
 
-**One sentence in, a finished film out.** With 3D scenes, a narrator, music and sound, made on your own computer by the AI tool you already use. It works even with small, free AI models.
+**One sentence in, a finished film out.** With 3D scenes, a narrator, music and sound, made on your own computer by the AI tool you already use. It does not need a top model: a free one made the film below, all by itself ([benchmark](#benchmark-how-good-must-the-model-be)).
 
 ```
 /film the history of the bicycle
@@ -14,9 +14,9 @@ You write one sentence. Your AI looks the subject up, finds a thought, proves ev
 
 **[Watch the example films](../../releases/latest)** (with sound)
 
-## Why it works with small models too
+## Why it does not need a top model
 
-Most video kits ask the AI to write animation code. Large models can do that, small ones cannot. Here the AI never writes code. It answers questions in small text files, and one command leads it:
+Most video kits ask the AI to write animation code, so the film is only as good as the model is at that. Here the AI never writes code. It answers questions in small text files, and one command leads it:
 
 ```
 npm run next
@@ -33,6 +33,35 @@ This is all the AI writes for one scene, and the program refuses it when the sen
 ```
 
 Everything the AI wrote for the film at the top of this page is in [`docs/example`](docs/example): four small text files.
+
+## Benchmark: how good must the model be?
+
+Two models were tested, on a Mac with M4 Pro and 24 GB of memory.
+
+| | DeepSeek V4.1 Flash | Qwen3 8B |
+|---|---|---|
+| Size | 552 billion parameters, 16 billion of them active | 8 billion parameters, a file of 4.6 GB |
+| Runs on | a server; free in OpenCode, for a limited time | a laptop |
+| [Artificial Analysis Intelligence Index](https://artificialanalysis.ai/models/deepseek-v4-1-flash) (the best model has 65) | 37 at its normal setting, 40 at most | no score |
+| `/film`, from one sentence | **works, all by itself** | not tested yet |
+| [A film about your own product](SKILL.md) | not tested yet | works, with a little help at the end |
+
+So the free model is not a small one: it is a big model of medium strength. The small one is Qwen3 8B.
+
+Every film DeepSeek was asked for:
+
+| The wish | Steps by the AI | Minutes | Finished alone | Final check |
+|---|---|---|---|---|
+| `/film the history of the bicycle` | 61 | 22 | yes | 12 of 12 |
+| `/film launch of google gemini` | 61 | 19 | yes | 11 of 11 |
+| `/film history of claude models` | 188 | 47 | yes | 11 of 11 |
+| `/film make the gemini film darker, with a deep cinema voice and other music` | 45 | 10 | yes | 11 of 11 |
+| `/film hey make me a cool video for my cafe opening on friday …` | 51 | 12 | no, the free limit was reached | not done |
+| a small change to the film about Claude | 3 | 1 | no, the free limit was reached | not done |
+
+The final check measures technique: sound, speech, empty pictures, jumps, sources. It does not measure taste. Every wish was tried only once, so this is a first look and not a proof. [All numbers, and how they were measured](docs/benchmark.md).
+
+**Tried another model?** [Tell us](../../issues/new/choose), and it gets its place in the table.
 
 ## Install
 
@@ -89,7 +118,7 @@ In Cline the command is called `/film.md`. The films are made in the folder in w
 | Voice, camera, light, sound, picture | the program |
 | Pictures of every moment to look at, a preview, the film, the final check | the program |
 
-From the sentence to the finished film our tests with a free model took between 18 and 65 minutes. Drawing the film is a part of that: 3 to 6 minutes on the Mac it was made on (M4 Pro), but several hours on a computer without a graphics chip. You can go away; it goes on where it stopped.
+From the sentence to the finished film, DeepSeek V4.1 Flash took between 19 and 47 minutes. Drawing the film is a part of that: 3 to 6 minutes on the Mac it was made on (M4 Pro), but several hours on a computer without a graphics chip. You can go away; it goes on where it stopped.
 
 ## What it cannot do
 

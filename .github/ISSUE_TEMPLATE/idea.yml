@@ -4,7 +4,7 @@ labels: [idea]
 body:
   - type: textarea
     id: idea
-    attributes: { label: What should one be able to see or do? }
+    attributes: { label: "What should one be able to see or do?" }
     validations: { required: true }
   - type: input
     id: wish

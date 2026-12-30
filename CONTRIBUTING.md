@@ -6,7 +6,7 @@ Every kind of help is welcome: a film you made, a mistake you found, a new scene
 
 - **Show your film.** Open an issue "A film I made" with the wish, the AI model and a link. That helps most of all: one sees which wishes work and which do not.
 - **Report where it stopped.** Paste the last lines. Every `STOP` names its reason, and that is usually enough.
-- **Try a small model** and tell which step it did not understand. The aim is that every sentence of the kit is clear to the smallest model.
+- **Try another model, best of all a small one,** and tell which step it did not understand. The aim is that every sentence of the kit is clear to the smallest model. How to do it so that the numbers can be compared: [`docs/benchmark.md`](docs/benchmark.md#add-your-model).
 
 ## With code
 

@@ -4,15 +4,18 @@ labels: [film]
 body:
   - type: input
     id: wish
-    attributes: { label: The wish, word for word }
+    attributes: { label: "The wish, word for word" }
     validations: { required: true }
   - type: input
     id: model
     attributes: { label: AI tool and model }
     validations: { required: true }
   - type: input
+    id: numbers
+    attributes: { label: "Minutes, and what the final check said", placeholder: "25 minutes, all 12 checks passed, nobody helped" }
+  - type: input
     id: link
     attributes: { label: A link to the film }
   - type: textarea
     id: thoughts
-    attributes: { label: What is good, and what disturbs you? }
+    attributes: { label: "What is good, and what disturbs you?" }
