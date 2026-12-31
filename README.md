@@ -14,6 +14,16 @@ You write one sentence. Your AI looks the subject up, finds a thought, proves ev
 
 **[Watch the example films](../../releases/latest)** (with sound)
 
+It can tell a story as well. This one is made up, and the block of colour plays the hero:
+
+```
+/film a story about a little fox who has never seen the sea
+```
+
+![Six moments of the story of the little fox](docs/story.jpg)
+
+<sub>Written and directed by Claude Opus 5.6 in Claude Code. Photographs: Alexis Lours (<a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a>), Andrew 3457 and Michael Seeley (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>) and others, <a href="docs/story-credits.txt">all named here</a>.</sub>
+
 ## Why it does not need a top model
 
 Most video kits ask the AI to write animation code, so the film is only as good as the model is at that. Here the AI never writes code. It answers questions in small text files, and one command leads it:
@@ -65,38 +75,54 @@ The final check measures technique: sound, speech, empty pictures, jumps, source
 
 ## Install
 
-You need a Mac, Linux, or Windows with WSL; [Node.js](https://nodejs.org) 20 or newer; about 8 GB of free disk space; and an AI tool that may run commands: **OpenCode, Claude Code, Cline** or **Cursor**. The model should be able to look at pictures; if it cannot, it asks you to look.
+You need a Mac, Linux, or Windows with WSL; [Node.js](https://nodejs.org) 20 or newer; about 8 GB of free disk space; and an AI tool that may run commands (see the table below). The model should be able to look at pictures; if it cannot, it asks you to look.
 
 ```
 git clone https://github.com/chandan11248/launch-film
 node launch-film/engine/tools/install.mjs
 ```
 
-This puts the program into `~/.film` and the command `/film` into every one of these tools it finds. It checks your computer as well, fetches what is missing (`ffmpeg`, `uv`, a browser that draws), and says plainly what it cannot get by itself. The narrator is fetched with the first film: about 3 GB on a Mac with an Apple chip, much less elsewhere.
+This puts the program into `~/.film` and the skill `film` into the folders in which AI tools look for skills, so it is there in every project. It checks your computer as well, fetches what is missing (`ffmpeg`, `uv`, a browser that draws), and says plainly what it cannot get by itself. The narrator is fetched with the first film: about 3 GB on a Mac with an Apple chip, much less elsewhere.
 
 Then start your AI tool again and write for example:
 
 - `/film the history of the bicycle`
+- `/film a story about a little fox who has never seen the sea`
 - `/film explain how a lighthouse works`
 - `/film we open our bakery on 5 March, 12 Mill Lane, make something nice`
 - `/film compare Python and Rust, 30 seconds`
 - `/film a portrait of Marie Curie`
 
+You can also leave the command out and just say it: "make a film about the history of the bicycle".
+
 Want something changed? Say it the same way: `/film darker`, `/film other music`, `/film the third scene is boring`.
 
-In Cline the command is called `/film.md`. The films are made in the folder in which your AI tool is open.
+The films are made in the folder in which your AI tool is open.
 
-**To update:** `git pull` in the folder `launch-film`, then the second line from above once more. **To remove it:** delete `~/.film`, `~/.cache/launch-film` and the command files the installer named.
+| AI tool | How to call it | Where the skill lies | Tried? |
+|---|---|---|---|
+| OpenCode | `/film ...` | `~/.config/opencode/commands` and the shared folder | yes, with DeepSeek V4.1 Flash |
+| Claude Code | `/film ...` | `~/.claude/skills` | yes, with Claude Opus 5.6 |
+| Codex | `$film ...` | the shared folder `~/.agents/skills` | not yet |
+| Cursor | `/film ...` | the shared folder | not yet |
+| Cline | `/film ...` | `~/.cline/skills` | not yet |
+| Antigravity | `/film ...` | `~/.gemini/config/skills` | not yet |
+| Gemini CLI, GitHub Copilot, Windsurf, Zed, Kilo Code, Roo Code, Goose, Amp and [many more](https://github.com/vercel-labs/skills/blob/main/docs/agents.md) | say it | the shared folder | not yet |
 
-**Another AI tool?** Give it the file [`SKILL.md`](SKILL.md), or put the whole folder into its skills. Can it only read one text? Give it [`MEGAPROMPT.md`](MEGAPROMPT.md): it holds the whole program and unpacks itself.
+"Not yet" means: the skill lies where this tool looks for skills, as its own documentation or that list says, but nobody has made a whole film with it so far. [Tell us](../../issues/new/choose) when you did.
+
+**To update:** `git pull` in the folder `launch-film`, then the second line from above once more. **To remove it:** delete `~/.film`, `~/.cache/launch-film` and the files the installer named.
+
+**An AI tool with a skill folder of its own?** Copy `~/.agents/skills/film` into it. **One that knows no skills?** Give it the file `~/.agents/skills/film/SKILL.md` to read. Can it only read one text? Give it [`MEGAPROMPT.md`](MEGAPROMPT.md): it holds the whole program and unpacks itself.
 
 **What leaves your computer?** The kit has no account, no key and no server of its own. It searches Wikipedia and Wikimedia for pictures, opens the official pages of your subject and the pages your film quotes, and downloads its tools, music and voices. Your film and your files stay with you. What you write to your AI goes to that AI, as always.
 
 ## What you get
 
 - **A film about the real thing.** The symbol of the subject is cut out of thick board in 3D. A page of the web stands there as a sheet, and a marker runs over the words that count. Photographs hang there as prints. Only pictures that may be used are offered, and `photos/credits.txt` says whom to thank.
-- **Facts that are true.** Every number, date and name needs a page that says it. The program opens the page and looks. What does not stand there does not get into the film.
-- **18 scenes that say something**: a gate that opens, a maze whose walls fall, one in a crowd who is different, a sea of pins out of which a name rises, flip cards, a road through the years. In 12 looks and 24 storyboards, so that two films do not look alike. They are all shown below.
+- **Any kind of film**: a story or a tale, a history, a launch, an explainer, a comparison, a year in numbers, an invitation, a portrait, a poem or a greeting. Each kind has its own way of telling.
+- **Facts that are true.** Every number, date and name needs a page that says it. The program opens the page and looks. What does not stand there does not get into the film. (Only a made-up story may make things up.)
+- **18 scenes that say something**: a gate that opens, a maze whose walls fall, one in a crowd who is different, a sea of pins out of which a name rises, flip cards, a road through the years. In 12 looks and 27 storyboards, or in one that your AI thinks up itself, so that two films do not look alike. They are all shown below.
 - **Words that slide up, one after another**, exactly when the narrator says them. No bouncing, no fading letters.
 - **A narrator, music and sound** that belong together: four voices, five pieces of music, effects made for every move, mixed to -14 LUFS. No key, no account, no costs.
 - **Films about your own product, too.** For an app, a website or a command line tool it records the real screens and the real terminal.
@@ -113,7 +139,7 @@ In Cline the command is called `/film.md`. The films are made in the folder in w
 | The idea in eight short answers | your AI |
 | The facts, each with its page | your AI, checked by the program |
 | Symbol, pages, photographs | found by the program, chosen by your AI |
-| One of three storyboards for this kind of film | chosen by your AI |
+| One of three storyboards for this kind of film, or its own | chosen by your AI |
 | The text | your AI, checked by the program |
 | Voice, camera, light, sound, picture | the program |
 | Pictures of every moment to look at, a preview, the film, the final check | the program |

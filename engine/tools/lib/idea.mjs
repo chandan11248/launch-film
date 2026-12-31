@@ -4,7 +4,7 @@ import { numbers, prove, read, spoken } from './web.mjs';
 
 export const EIGHT = [
   ['Kind', `one word: ${Object.keys(KINDS).join(', ')}`], ['Viewer', 'who watches it, and what do they know about it already?'], ['Thought', 'the one sentence that stays in their head afterwards, at most 14 words'], ['Surprise', 'what do they not expect? A contrast works best: everybody thinks ..., but ...'],
-  ['Colour', 'the one colour of the film as #rrggbb, and why. A brand has its own colour: npm run colour -- "https://its-website.com" finds it'], ['Name', 'what stands large on the last picture, 1 to 3 words'], ['Last line', 'the small line below the name: a web address, or a place and a date'], ['Owner', 'whom does the subject belong to? "the person" when it is their own, "nobody" for a general subject, or the name of the company, for example "Google"'],
+  ['Colour', 'the one colour of the film as #rrggbb, and why. A brand has its own colour: npm run colour -- "https://its-website.com" finds it'], ['Name', 'what stands large on the last picture, 1 to 3 words'], ['Last line', 'the small line below the name: a web address, a place and a date, or a few words like "A story about going"'], ['Owner', 'whom does the subject belong to? "the person" when it is their own, "nobody" for a general subject, or the name of the company, for example "Google"'],
 ];
 const count = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) ?? []).length;
 /** The answers by name, and what is wrong with them in plain words. */
@@ -17,7 +17,7 @@ export const idea = (text) => {
 };
 
 /** So many facts a film of this kind needs before it can be written. */
-export const LEAST = { launch: 3, history: 6, explain: 3, compare: 3, numbers: 3, invite: 1, portrait: 5, idea: 0 };
+export const LEAST = { story: 0, launch: 3, history: 6, explain: 3, compare: 3, numbers: 3, invite: 1, portrait: 5, idea: 0 };
 const TOLD = /^(told by the person|the person)\b/i;
 export const facts = (text) => text.split('\n').flatMap((l) => { const m = /^\W*(\d+)[.):]\s*(.+?)\s*\|\s*(\S.*)$/.exec(l); return m ? [{ n: +m[1], claim: m[2].trim(), source: m[3].trim().replace(/^<|>$/g, '') }] : []; });
 /** Every fact is looked up on its page. Prints the passage that proves it, so that anybody can compare. */

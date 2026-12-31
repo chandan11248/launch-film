@@ -5,15 +5,17 @@ import { FACES, type Face, type FaceName } from '../../src/faces';
 import type { Word } from '../../src/plan';
 import { aloud } from './words';
 
-type Font = { unitsPerEm: number; layout: (s: string) => { advanceWidth: number }; getVariation: (v: Record<string, number>) => Font };
+type Font = { unitsPerEm: number; layout: (s: string, features: Record<string, boolean>) => { advanceWidth: number }; getVariation: (v: Record<string, number>) => Font };
 const fk = createRequire(join(process.cwd(), 'package.json'))('fontkit') as { openSync: (f: string) => Font };
 const load = (f: Face) => fk.openSync(join(process.cwd(), 'node_modules/@fontsource-variable', f.file)); let face: Face = FACES.modern, base = load(face); const cuts = new Map<number, Font>();
 /** The typeface all widths are measured in from now on. */
 export const setFace = (name: FaceName) => { face = FACES[name]; base = load(face); cuts.clear(); };
 const weighed = (weight: number) => { let f = cuts.get(weight); if (!f) cuts.set(weight, (f = base.getVariation({ ...face.axes, wght: weight }))); return f; };
+/** The browser joins no letters (Th, ff, tt) where they are spaced by hand, as they are everywhere here, so nothing may be measured with them joined. */
+const APART = { liga: false, clig: false };
 /** Width of a word in em: multiply by the size in pixels. */
-export const em = (text: string, weight = face.weight, tracking = -0.035 + face.track) => { const f = weighed(weight); return f.layout(text).advanceWidth / f.unitsPerEm + tracking * [...text].length; };
-export const lineEm = (words: string[], weight?: number, tracking?: number, gap = 0.175) => words.reduce((s, w) => s + em(w, weight, tracking), 0) + gap * (words.length - 1);
+export const em = (text: string, weight = face.weight, tracking = -0.035 + face.track) => { const f = weighed(weight); return f.layout(text, APART).advanceWidth / f.unitsPerEm + tracking * [...text].length; };
+export const lineEm = (words: string[], weight?: number, tracking?: number, gap = 0.225 /* as src/type.tsx draws it: 0.175 and the room around the words */) => words.reduce((s, w) => s + em(w, weight, tracking), 0) + gap * (words.length - 1);
 
 /** `*word*` is written in the accent colour. */
 export const bare = (w: string) => w.replace(/\*/g, '');
@@ -69,7 +71,7 @@ export const guess = (say: string) => { let t = 0; const words: [string, number]
 type Cmd = { command: string; args: number[] };
 /** The outline of a word in em, "M x y L x y Q ...", y upwards, for letters that stand in the room. */
 export const outline = (text: string, weight = face.strong, tracking = -0.03 + face.track): { d: string; w: number } => {
-  const f = weighed(weight) as unknown as { unitsPerEm: number; layout: (s: string) => { glyphs: { path: { commands: Cmd[] } }[]; positions: { xAdvance: number; xOffset: number }[] } }, u = f.unitsPerEm, run = f.layout(text), out: string[] = []; let x = 0;
+  const f = weighed(weight) as unknown as { unitsPerEm: number; layout: (s: string, features: Record<string, boolean>) => { glyphs: { path: { commands: Cmd[] } }[]; positions: { xAdvance: number; xOffset: number }[] } }, u = f.unitsPerEm, run = f.layout(text, APART), out: string[] = []; let x = 0;
   run.glyphs.forEach((g, i) => { for (const { command: c, args } of g.path.commands) { const k = { moveTo: 'M', lineTo: 'L', quadraticCurveTo: 'Q', bezierCurveTo: 'C' }[c]; if (k) out.push(k, ...args.map((v, j) => `${+((j % 2 ? v : v + x + run.positions[i].xOffset) / u).toFixed(4)}`)); } x += run.positions[i].xAdvance + tracking * u; });
   return { d: out.join(' '), w: x / u - tracking };
 };

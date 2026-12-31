@@ -6,11 +6,14 @@ A wish names a subject: "the history of the bicycle". A film needs a thought abo
 
 | They say | What a good film gives them |
 |---|---|
+| "a story about ...", a tale, a legend | One who wants something, something that stands in the way, and a turn that nobody saw coming. See "When it is a story" below. |
 | "the history of ..." | How one thing led to the next, and how small it was when it began. Not a list of dates. |
 | "the launch of ..." | Something is possible now that was not possible yesterday. Not a list of features. |
 | "explain ..." | The moment in which it clicks. One picture for it, not five definitions. |
 | "compare ..." | A clear verdict: this one for you, that one for others. |
 | "a video for our party, shop, course" | The feeling of being there, and then when and where. If the name, the day or the place is missing, ask for it: only they know it. |
+| "happy new year", "thank you", a poem | One picture for one feeling. Say what this year, this person or this rain is like, not that you wish somebody all the best. |
+| "an advertisement for ..." | The one moment in which somebody is glad to have it. Not how good it is. |
 | "a video about me, our team" | The one thing that nobody else has done or would have done. |
 
 ## Find the "but"
@@ -33,11 +36,24 @@ The one sentence that stays when everything else is forgotten. Test it: put the 
 
 Never use: the future of, revolutionary, next level, journey, unlock, power of, more than just, welcome to, introducing. These words are in every bad film.
 
+## When it is a story
+
+A story needs four things and nothing else: **one** who wants something, what stands in the way, the moment in which it turns, and what is different afterwards. The block of colour is your hero. It is the one in the crowd, it finds the way through the maze, climbs the steps and goes over the bridge: write your sentences so that they belong to it.
+
+- Begin in the middle: not "Once upon a time there was a fox", but "Every evening the fox looked at the same hill".
+- Tell what one sees and hears, not what it means. "He waited until the lamp went out" is stronger than "He was very sad".
+- Each scene makes it harder or easier for the hero. A scene that changes nothing goes out.
+- Picture and words tell the same hour: a blue sky is no night, and snow is no summer.
+- The turn stands alone: one short sentence, with `"hold": 0.6`.
+- The last sentence does not explain the story. It shows its last picture.
+- For somebody who cannot sleep, a child or a love story: soft words, `look.type` `classic` or `friendly`. For a dark one: `night` and `loud`.
+- **What may be made up:** in a made-up story everything, numbers as well, but then its people are made up too. An old tale is told as it was handed down. What the person told you about themselves is told as they told it, and nothing is added. A story about a real person, company or event is no `story` but `history` or `portrait`, and needs facts.
+
 ## The colour
 
 One colour runs through the whole film as a solid block. A company has its own colour: `npm run colour -- "https://its-website.com"` finds it. Use exactly this one. For everything else take the colour of the thing itself (the crust of a loaf, the red of an old frame, the blue of deep water), strong and not too pale. Never black, white or grey.
 
-## Two examples
+## Three examples
 
 The wish "make a video about the history of the bicycle":
 
@@ -63,6 +79,19 @@ The wish "we open our bakery on 5 March, make something nice":
 6. Name: Miller's
 7. Last line: Opening 5 March, 12 Mill Lane
 8. Owner: the person
+```
+
+The wish "tell me a story about a little lighthouse keeper":
+
+```
+1. Kind: story
+2. Viewer: grown-ups who watch it in the evening and have somebody they could call
+3. Thought: Somebody was awake for you.
+4. Surprise: She thinks nobody sees her light, but every ship has slowed down to greet it
+5. Colour: #e0a526, the lamp in the fog
+6. Name: The keeper
+7. Last line: A story about being seen
+8. Owner: nobody
 ```
 
 Now do the same for the wish of your person: your own words, your own "but".

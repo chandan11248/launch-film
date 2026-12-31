@@ -1,6 +1,6 @@
 # MEGAPROMPT: a premium film out of one sentence, made by any AI
 
-**For the person:** make a new, empty folder and put this file into it. Open your AI tool in this folder (one that may run commands on your computer) and write the line below. It is made for Macs and Linux (tested on a Mac with an Apple chip, with DeepSeek V4.1 Flash in OpenCode); on Windows, run `wsl --install` in PowerShell once and do everything in the Ubuntu window. Node.js has to be installed (nodejs.org, the LTS version); everything else is fetched by itself. Once it is unpacked, `node tools/install.mjs` also gives you the command `/film` in OpenCode, Claude Code, Cline and Cursor. From then on one line is enough, in any folder: `/film the history of the bicycle`.
+**For the person:** make a new, empty folder and put this file into it. Open your AI tool in this folder (one that may run commands on your computer) and write the line below. It is made for Macs and Linux (tested on a Mac with an Apple chip, with DeepSeek V4.1 Flash in OpenCode); on Windows, run `wsl --install` in PowerShell once and do everything in the Ubuntu window. Node.js has to be installed (nodejs.org, the LTS version); everything else is fetched by itself. Once it is unpacked, `node tools/install.mjs` also gives you the skill `/film` in OpenCode, Claude Code, Codex, Cursor, Cline, Antigravity and every other tool that knows skills. From then on one line is enough, in any folder: `/film the history of the bicycle`.
 
 > Read the first 80 lines of MEGAPROMPT.md and do what they say, step by step. My wish: (for example: a film about the history of the bicycle; or: a launch film for my app, it is in the folder ...).
 
@@ -43,7 +43,7 @@ Some steps take longer than your tool may wait. They go on working by themselves
 ## Rules
 
 1. **Write only `wish.txt`, `idea.txt`, `facts.txt`, `answers.txt`, `film.json`, `terminal.json`, `shots.json` and your own pictures.** Never edit files in `src/` or `tools/`. They fit together exactly, and a "small repair" there is the most common way to break the film. If something does not work, the reason is nearly always in your own files or on the computer, and the message says where.
-2. **Only what is true.** Never invent a number, a date, a customer, a quote, an output or a screen, and show a real product as it is. Every number needs a source in `facts`. A film about somebody else's product says that it is not made by them.
+2. **Only what is true.** Never invent a number, a date, a customer, a quote, an output or a screen, and show a real product as it is. Every number needs a source in `facts`. (Only a made-up story may make things up, and then its people are made up as well.) A film about somebody else's product says that it is not made by them.
 3. **Nothing private in the picture:** no keys, passwords, e-mail addresses, customer data, names of home folders. Use example data. Never read out or print the contents of `.env` files.
 4. **One command at a time**, in the film's folder, and wait for it to come back. No `&`, no `nohup`, no servers started by hand.
 5. **Believe the messages.** Every command ends with `OK`, or with `STOP` and what to do. When there is a `STOP`, do what stands after `FIX`, or run the command that stands after `or run:`. Do not guess, do not write a whole file again for one mistake, and do not go on.
@@ -102,7 +102,7 @@ end(`OK    ${files.length} files unpacked${to === '.' ? '' : ` into ${to}`}. Nex
 // UNPACK:END
 ```
 
-=====FILE references/changing-the-engine.md f5aa00ef40c5c097=====
+=====FILE references/changing-the-engine.md f43cb75781a3824e=====
 # Changing the engine
 
 **Do not start here.** A film for another product never needs a change in `src/` or `tools/`. This page is for the case that the person explicitly wants something the three files cannot do, and knows that this costs time and may break something.
@@ -169,6 +169,7 @@ data/logo.json ─────────────────────�
 | The camera stood still for two seconds in front of a photograph | the sentence was long, and there was no move until the next picture | between two moves of a scene the camera always glides on |
 | The road through the years had a bend, and its first mark lay beside it | the first year was spoken so early that the block still came from the scene before, and the line followed the block | the road is straight; the block only says how far it reaches |
 | The bar of 85 percent rose while the other number was spoken | bars rose in the order in which they stand | each one rises when its own number is spoken |
+| A name of three words stood 31 pixels beside the middle | it was measured with joined letters ("Th" as one), and the browser joins none where letters are spaced by hand; the gap between words was measured too small as well | both are measured as they are drawn: `APART` and `gap` in `tools/lib/text.ts` |
 | Letters like p pushed their line up to the one above | only that line was raised | every line above it is raised as well |
 | Three seconds of film took six minutes to draw | a web page is a very large picture, and while the marker ran it was painted and sent to the graphics chip again for each of the 64 passes of a frame | what is painted onto a surface changes once for each frame (`Math.round(t * 60)`); only things that move are different in every pass |
 | "Run it again" did not repair an empty frame | the finished parts were used again, the faulty one too | `npm run verify` throws the faulty part away, and only this part is drawn anew |
@@ -183,10 +184,11 @@ data/logo.json ─────────────────────�
 | One louder line cost four minutes of drawing | the fingerprint of the picture held the volume and the music too | it holds only what can be seen; a change of the sound takes less than a minute |
 | Some players refused the file | H.264 level 5.0 was chosen by itself | level 4.2 with 4 reference frames |
 | Loud clicks and thuds next to a soft voice | every effect was set to the same peak | effects are set by ear-weighted loudness and step back under the voice |
+| The mix was right, the film was too loud at its peaks, and mixing again changed nothing | the compression to AAC can lift a peak by half a decibel or more | the mix is compressed once as a test, and the limiter leaves as much room as is needed: `packed` in `tools/sound.py` |
 | A check said "fine" although it had measured nothing | errors were hidden | an empty measurement is a failure |
 | A hidden key was printed in a log | a whole `.env` file was shown | the kit never reads or prints `.env` |
 | A program stopped after 10 minutes in the middle of its work | the tool that ran it has a time limit | long work runs on its own and can be resumed |
-=====FILE references/command.md 19579e30d8dc84cb=====
+=====FILE references/command.md 4782e51f07a42709=====
 # The command /film
 
 `node tools/install.mjs` copies the text below into the AI tools of this computer. In the text, `$ARGUMENTS` stands for what the person writes after `/film`.
@@ -199,7 +201,7 @@ A person wants a film. This is their wish, word for word:
 $ARGUMENTS
 </wish>
 
-You make this film, from this one sentence to the finished video file with voice, music and sound. You do not have to know how: a program on this computer leads you. It always names one single next step and prints everything you need for it.
+You make this film, from this one sentence to the finished video file with voice, music and sound. It can be about anything: a story, a history, a launch, an explanation, a greeting, a poem. You do not have to know how: a program on this computer leads you. It always names one single next step and prints everything you need for it.
 
 ## What you do
 
@@ -220,7 +222,7 @@ You make this film, from this one sentence to the finished video file with voice
 
 - You are the author and the director: the idea, the facts, the sentences and the choice of the pictures come from you. Be bold there. Everything technical is done by the program.
 - Write only the text files that `npm run next` asks for, in the folder of the film. Write no program code, no HTML and no tests, make no commits, use no other video program, and never change anything in `src/` or `tools/`. You do not have to read the programs there either: `npm run next` prints what counts, checks everything and names each mistake together with its repair. Rules for programming that you were given elsewhere do not apply to this work.
-- Never invent a number, a date, a name or a quote. Look it up as the program shows you.
+- Never invent a number, a date, a name or a quote. Look it up as the program shows you. (Only a made-up story may make them up, and then its people are made up as well.)
 - `STOP` means: do what stands after `FIX`, or run the command after `or run:`. Then run `npm run next` again.
 - `NOT DONE YET` is no mistake. The work goes on in the background. Run the same command again, as often as needed.
 - Run one command at a time and wait for it. If your tool lets you choose how long a command may take, choose at least two minutes.
@@ -528,7 +530,7 @@ Use large pictures, at least 2000 pixels wide, 16:10. `click` is a place as shar
 ## Look at every picture
 
 Open each file in `public/web/` before you go on. Is it the right page? Is it finished loading? Is there a cookie banner, a test name, an error message, someone's face or address? What is wrong here is wrong in the film.
-=====FILE references/idea.md 972ba12a77fe8ce5=====
+=====FILE references/idea.md b9fdc7f2e7b303e7=====
 # From a wish to an idea
 
 A wish names a subject: "the history of the bicycle". A film needs a thought about it. Whether the film is boring or good is decided here, in eight short lines, before anything is drawn.
@@ -537,11 +539,14 @@ A wish names a subject: "the history of the bicycle". A film needs a thought abo
 
 | They say | What a good film gives them |
 |---|---|
+| "a story about ...", a tale, a legend | One who wants something, something that stands in the way, and a turn that nobody saw coming. See "When it is a story" below. |
 | "the history of ..." | How one thing led to the next, and how small it was when it began. Not a list of dates. |
 | "the launch of ..." | Something is possible now that was not possible yesterday. Not a list of features. |
 | "explain ..." | The moment in which it clicks. One picture for it, not five definitions. |
 | "compare ..." | A clear verdict: this one for you, that one for others. |
 | "a video for our party, shop, course" | The feeling of being there, and then when and where. If the name, the day or the place is missing, ask for it: only they know it. |
+| "happy new year", "thank you", a poem | One picture for one feeling. Say what this year, this person or this rain is like, not that you wish somebody all the best. |
+| "an advertisement for ..." | The one moment in which somebody is glad to have it. Not how good it is. |
 | "a video about me, our team" | The one thing that nobody else has done or would have done. |
 
 ## Find the "but"
@@ -564,11 +569,24 @@ The one sentence that stays when everything else is forgotten. Test it: put the 
 
 Never use: the future of, revolutionary, next level, journey, unlock, power of, more than just, welcome to, introducing. These words are in every bad film.
 
+## When it is a story
+
+A story needs four things and nothing else: **one** who wants something, what stands in the way, the moment in which it turns, and what is different afterwards. The block of colour is your hero. It is the one in the crowd, it finds the way through the maze, climbs the steps and goes over the bridge: write your sentences so that they belong to it.
+
+- Begin in the middle: not "Once upon a time there was a fox", but "Every evening the fox looked at the same hill".
+- Tell what one sees and hears, not what it means. "He waited until the lamp went out" is stronger than "He was very sad".
+- Each scene makes it harder or easier for the hero. A scene that changes nothing goes out.
+- Picture and words tell the same hour: a blue sky is no night, and snow is no summer.
+- The turn stands alone: one short sentence, with `"hold": 0.6`.
+- The last sentence does not explain the story. It shows its last picture.
+- For somebody who cannot sleep, a child or a love story: soft words, `look.type` `classic` or `friendly`. For a dark one: `night` and `loud`.
+- **What may be made up:** in a made-up story everything, numbers as well, but then its people are made up too. An old tale is told as it was handed down. What the person told you about themselves is told as they told it, and nothing is added. A story about a real person, company or event is no `story` but `history` or `portrait`, and needs facts.
+
 ## The colour
 
 One colour runs through the whole film as a solid block. A company has its own colour: `npm run colour -- "https://its-website.com"` finds it. Use exactly this one. For everything else take the colour of the thing itself (the crust of a loaf, the red of an old frame, the blue of deep water), strong and not too pale. Never black, white or grey.
 
-## Two examples
+## Three examples
 
 The wish "make a video about the history of the bicycle":
 
@@ -594,6 +612,19 @@ The wish "we open our bakery on 5 March, make something nice":
 6. Name: Miller's
 7. Last line: Opening 5 March, 12 Mill Lane
 8. Owner: the person
+```
+
+The wish "tell me a story about a little lighthouse keeper":
+
+```
+1. Kind: story
+2. Viewer: grown-ups who watch it in the evening and have somebody they could call
+3. Thought: Somebody was awake for you.
+4. Surprise: She thinks nobody sees her light, but every ship has slowed down to greet it
+5. Colour: #e0a526, the lamp in the fog
+6. Name: The keeper
+7. Last line: A story about being seen
+8. Owner: nobody
 ```
 
 Now do the same for the wish of your person: your own words, your own "but".
@@ -1352,10 +1383,10 @@ audit=false
   "end": { "lines": [{ "do": "name", "say": "Stillup." }, { "do": "tagline", "say": "Links that still work.", "show": "Links that still work." }] },
   "facts": [{ "claim": "3 dead links", "source": "printed by: stillup check site (the example site in sample/)" }]
 }
-=====FILE package.json 961674b1c0bceb51=====
+=====FILE package.json 3a7b77a42da81ece=====
 {
   "name": "launch-film",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -2816,28 +2847,31 @@ const { machine } = await import('./lib/machine.mjs'), m = await machine(true); 
 const s = statfsSync('.'), free = (s.bavail * s.bsize) / 1e9; add(free > 8, `${free.toFixed(0)} GB of the disk is free`, '8 GB are needed, for the voice model and the parts of the film'); const ram = os.totalmem() / 2 ** 30; if (ram < 7.5) add(null, `Only ${ram.toFixed(0)} GB of memory: close other programs while the film is drawn`);
 const net = await Promise.all([['https://huggingface.co', 'the voice'], ['https://assets.mixkit.co/music/770/770.mp3', 'the music'], ['https://pypi.org/simple/numpy/', 'the sound tools']].map(async ([u, n]) => { try { const r = await fetch(u, { method: 'HEAD', signal: AbortSignal.timeout(12000) }); return r.status < 500 ? null : n; } catch { return n; } })), lost = net.filter(Boolean); if (lost.length) add(null, `The place that ${lost.join(' and ')} come${lost.length > 1 ? '' : 's'} from cannot be reached. Everything that was fetched before still works`);
 const bad = rows.filter((x) => x === false).length; console.log(bad ? `\n${bad} thing${bad > 1 ? 's' : ''} missing. Do what stands after FIX, then run npm run doctor again.` : `\nOK    this computer is ready${process.env.LAUNCH_INSTALL ? '' : '. Now run: npm run next'}`); process.exit(bad ? 1 : 0);
-=====FILE tools/draft.mjs fabf204bfc8973d9=====
+=====FILE tools/draft.mjs 945cfbe9862a0d41=====
 // npm run draft: the three directions for this kind of film. npm run draft -- A writes film.json from one of them, with the
-// form right and a note in every place that says what belongs there.
+// form right and a note in every place that says what belongs there. npm run draft -- own night classic crowd photos maze words
+// does the same with a floor, letters and scenes of one's own choice.
 import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { facts, idea } from './lib/idea.mjs';
 import { json } from './lib/key.mjs';
-import { before, board, DIRECTIONS, fits, sound } from './lib/kinds.mjs';
+import { before, board, DIRECTIONS, fits, own as mine, sound } from './lib/kinds.mjs';
 import { pretty } from './lib/place.mjs';
-import { need, say } from './lib/say.mjs';
+import { need, page, say } from './lib/say.mjs';
 import { VOICES } from './lib/voices.mjs';
 
-need('idea.txt', 'npm run next'); const { v } = idea(readFileSync('idea.txt', 'utf8')), args = process.argv.slice(2).map((x) => x.toUpperCase()), pick = args.find((x) => /^[ABC]$/.test(x)), set = DIRECTIONS[v.kind]; if (!set) say.stop(`There is no direction for "${v.kind}"`, 'npm run next');
-const found = json('data/things.json'), real = { ...(v.kind === 'idea' ? {} : found?.taken), pictures: [...((v.kind !== 'idea' && found?.taken?.pictures) || []), ...(found?.more ?? [])] }, most = fits(existsSync('wish.txt') ? readFileSync('wish.txt', 'utf8') : ''), tracks = JSON.parse(readFileSync('tools/tracks.json', 'utf8')), turn = [...`${v.name}${v.thought}`].reduce((a, c) => a + c.charCodeAt(0), 0) % 3, last = before(), like = (d) => (last[0]?.look.floor === d.look.floor) + (last[0]?.look.type === d.look.type), kept = !pick || !existsSync('data/directions.json') ? null : JSON.parse(readFileSync('data/directions.json', 'utf8'));
+need('idea.txt', 'npm run next'); const { v } = idea(readFileSync('idea.txt', 'utf8')), args = process.argv.slice(2).map((x) => x.toUpperCase()), free = args[0] === 'OWN', pick = free ? 'own' : args.find((x) => /^[ABC]$/.test(x)), set = DIRECTIONS[v.kind]; if (!set) say.stop(`There is no direction for "${v.kind}"`, 'npm run next');
+const found = json('data/things.json'), real = { ...found?.taken, pictures: [...(found?.taken?.pictures ?? []), ...(found?.more ?? [])] }, most = fits(existsSync('wish.txt') ? readFileSync('wish.txt', 'utf8') : ''), tracks = JSON.parse(readFileSync('tools/tracks.json', 'utf8')), turn = [...`${v.name}${v.thought}`].reduce((a, c) => a + c.charCodeAt(0), 0) % 3, last = before(), like = (d) => (last[0]?.look.floor === d.look.floor) + (last[0]?.look.type === d.look.type), kept = !pick || !existsSync('data/directions.json') ? null : JSON.parse(readFileSync('data/directions.json', 'utf8'));
 const list = (kept?.map((n) => set.find((d) => d.name === n)).filter(Boolean).length === 3 ? kept.map((n) => set.find((d) => d.name === n)) : set.map((_, i) => set[(i + turn) % 3]).sort((a, b) => like(a) - like(b))).map((d, i) => ['ABC'[i], d]); // not every film begins with the same one, and what looks least like the last film comes first
+const SAYS = Object.fromEntries([...page('references/scenes.md').matchAll(/^\| `(\w+)` \| [^|]+ \| ([^|]+) \|/gm)].map((m) => [m[1], m[2].trim()]));
 const FLOOR = { paper: 'white paper', night: 'a dark floor', tint: 'a floor in a light tone of the colour' }, TYPE = { modern: 'clear modern letters', classic: 'elegant letters with serifs', friendly: 'round friendly letters', loud: 'wide heavy letters' };
 if (!pick) { mkdirSync('data', { recursive: true }); writeFileSync('data/directions.json', JSON.stringify(list.map(([, d]) => d.name)));
   for (const [x, d] of list) console.log(`${x}  "${d.name}": ${d.picture}\n   ${FLOOR[d.look.floor]}, ${TYPE[d.look.type]}; the voice: ${VOICES[sound(d.look)[1]].about}; the music: ${tracks[sound(d.look)[0]].mood}\n   scenes: ${board(d, real, most).map((l) => l.do).join(', ')}\n`);
   if (last.length) console.log(`The last films here. The new one should not look like them:\n${last.map((f) => `   ${f.name}: ${FLOOR[f.look.floor]}, ${TYPE[f.look.type]}; scenes: ${f.scenes.join(', ')}`).join('\n')}\n`);
-  say.done('choose the one whose picture fits the surprise of this film best: npm run draft -- A (or B, or C)'); process.exit(0); }
+  console.log('Your own: npm run draft -- own night classic crowd photos maze gate words\n   first the floor (paper, night, tint), then the letters (modern, classic, friendly, loud), then 5 to 7 scenes in your order. What each scene says:\n   ' + Object.entries(SAYS).map(([k, x]) => `${k}: ${x}`).join('; ') + '\n');
+  say.done('choose the one whose picture fits the surprise of this film best: npm run draft -- A (or B, or C, or own ...)'); process.exit(0); }
 if (existsSync('film.json') && !args.includes('AGAIN')) say.stop('film.json is there already', `go on with it: npm run next. To begin again with this direction: npm run draft -- ${pick} again (the old file is kept as film.old.json)`);
 if (existsSync('film.json')) renameSync('film.json', 'film.old.json'); rmSync('data/reviewed.json', { force: true });
-const d = list.find(([x]) => x === pick)[1], own = !/^(the person|nobody|none|no one|no-?body|own|mine|me)\b/i.test(v.owner), told = existsSync('facts.txt') ? facts(readFileSync('facts.txt', 'utf8')) : [];
+const d = free ? mine(args.slice(1).filter((x) => x !== 'AGAIN').map((x) => x.toLowerCase()), SAYS) : list.find(([x]) => x === pick)[1]; if (typeof d === 'string') say.stop(d, 'for example: npm run draft -- own night classic crowd photos maze gate words'); const own = !/^(the person|nobody|none|no one|no-?body|own|mine|me)\b/i.test(v.owner), told = existsSync('facts.txt') ? facts(readFileSync('facts.txt', 'utf8')) : [];
 writeFileSync('film.json', `${pretty({ name: v.name, url: v.last_line, ...(real?.logo ? { logo: real.logo.file } : {}), accent: v.colour, look: d.look, music: sound(d.look)[0], voice: { style: sound(d.look)[1] }, ...(own ? { not_by: v.owner.replace(/["“”.]/g, '').trim() } : {}), room: { lines: board(d, real, most) }, end: { lines: [{ do: 'name', say: `TODO say: the name as it is spoken, or a short sentence with it` }, { do: 'tagline', say: 'TODO say: the last sentence, at most 7 words. It answers the first scene and leaves the thought of the film behind, in other words than before', show: 'TODO show: the same words, one of them *marked*' }] }, facts: told.map((f) => ({ claim: f.claim, source: f.source })) })}\n`);
 say.done(`film.json is written in the direction "${d.name}". Next: npm run next`);
 =====FILE tools/effects.json 0863581500dcca6c=====
@@ -2868,31 +2902,36 @@ let r; try { r = await (await get(`https://en.wikipedia.org/w/api.php?${new URLS
 const hits = r.query?.search ?? []; if (!hits.length) say.stop(`Nothing was found for "${q}"`, 'use fewer words, for example only the name');
 for (const h of hits) console.log(`${h.title}\n   https://en.wikipedia.org/wiki/${encodeURIComponent(h.title.replace(/ /g, '_')).replace(/%2C/g, ',').replace(/%3A/g, ':')}\n   ${plain(h.snippet).replace(/\n/g, ' ')}`);
 say.done('read one of them: npm run read -- "address". Only the text of the page counts, not these few words. Pages of your own web search are as good, best of all the official page');
-=====FILE tools/install.mjs 12b3ac59c5969176=====
-// node tools/install.mjs: puts the kit into ~/.film and the command /film into every AI tool that is found on this computer;
-// node tools/install.mjs opencode: only into this one, found or not (opencode, claude-code, cline, cursor; several are possible).
+=====FILE tools/install.mjs 9d9196043e8222ab=====
+// node tools/install.mjs: puts the kit into ~/.film, and the skill "film" into the folders in which the AI tools of this computer
+// look for skills. ~/.agents/skills is the folder that most of them share, so it is always filled: a tool that comes later finds
+// it there. node tools/install.mjs opencode: only for this one, found or not (several are possible).
 // Run it again after a change in the kit: it brings both up to date. Films that were made before stay as they are.
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const FROM = dirname(dirname(fileURLToPath(import.meta.url))), TO = process.env.FILM_HOME ?? join(homedir(), '.film'), stop = (what, fix) => { console.log(`\nSTOP  ${what}\n      FIX: ${fix}\n`); process.exit(1); };
-const KNOWN = ['opencode', 'claude-code', 'cline', 'cursor'], only = process.argv.slice(2).map((x) => x.toLowerCase()), odd = only.filter((x) => !KNOWN.includes(x)); if (odd.length) stop(`There is no tool "${odd.join('", "')}" here`, `use one or more of: ${KNOWN.join(', ')}; or nothing, for all of them`);
+const KNOWN = ['opencode', 'claude-code', 'cline', 'antigravity', 'codex', 'cursor', 'gemini', 'copilot', 'shared'], only = process.argv.slice(2).map((x) => x.toLowerCase()), odd = only.filter((x) => !KNOWN.includes(x)); if (odd.length) stop(`There is no tool "${odd.join('", "')}" here`, `use one or more of: ${KNOWN.join(', ')}; or nothing, for all of them`);
 const from = (f) => [join(FROM, f), join(FROM, '..', f)].find(existsSync), names = [...Object.keys(JSON.parse(readFileSync(join(FROM, 'tools/manifest.json'), 'utf8'))), 'tools/manifest.json'], gone = names.filter((f) => !from(f)); if (gone.length) stop(`Files of the kit are missing: ${gone.join(', ')}`, 'get the kit again and run this in its folder');
 if (FROM !== TO) for (const f of [...names, ...(existsSync(join(FROM, 'package-lock.json')) ? ['package-lock.json'] : [])]) { mkdirSync(dirname(join(TO, f)), { recursive: true }); copyFileSync(from(f), join(TO, f)); }
 console.log(`OK    the kit is in ${TO}`);
 const run = (cmd, ...args) => spawnSync(cmd, args, { cwd: TO, stdio: 'inherit', shell: process.platform === 'win32', env: { ...process.env, LAUNCH_WAIT: '1800', LAUNCH_INSTALL: '1' } }).status === 0;
 if (!run('npm', 'install', '--no-fund', '--no-audit', '--loglevel=error')) stop('npm install did not finish; its message is above', 'check the internet and run this again'); if (!run(process.execPath, 'tools/doctor.mjs')) stop('Something is missing on this computer; it stands above after MISS', 'do what stands after FIX, then run this again');
 
-const command = readFileSync(join(TO, 'references/command.md'), 'utf8').split('\n---\n').slice(1).join('\n---\n').trim().replaceAll('FILM_HOME', TO), about = 'Makes a premium motion graphics film with voice, music and sound out of one sentence', H = homedir(), at = (...p) => join(H, ...p);
-const TOOLS = [ // where each tool looks for commands, and how it writes the words that stand after the command
-  ['OpenCode', at('.config/opencode'), 'commands/film.md', `---\ndescription: ${about}\nagent: build\n---\n\n${command}\n`], ['Claude Code', at('.claude'), 'commands/film.md', `---\ndescription: ${about}\nargument-hint: what the film should be about\n---\n\n${command}\n`],
-  ['Cline', at('Documents/Cline'), 'Workflows/film.md', `# film: ${about}\n\n${command.replace('$ARGUMENTS', '(the wish is what the person wrote together with this command)')}\n`], ['Cursor', at('.cursor'), 'commands/film.md', `${command.replace('$ARGUMENTS', '(the wish is what the person wrote together with this command)')}\n`],
-];
-let n = 0; for (const [tool, folder, file, text] of TOOLS) { if (only.length ? !only.includes(tool.toLowerCase().replace(' ', '-')) : !existsSync(folder)) continue; const f = join(folder, file); if (existsSync(f) && !readFileSync(f, 'utf8').includes('tools/start.mjs')) { console.log(`note  ${tool} has a command /film of its own already, so it stays as it is: ${f}`); continue; } mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); n++; console.log(`OK    ${tool}: /film${tool === 'Cline' ? '.md' : ''}   (${f})`); }
-console.log(n ? '\nOK    Write for example: /film the history of the bicycle\n      If the tool does not know /film yet, start it again.\n' : `\nnote  No AI tool with commands was found. Give this text to any AI that may run commands:\n\n${command}\n`);
+/** By this text a tool knows when to take the skill: at most 1024 letters, and no colon in it. */
+const WHEN = 'Makes a finished, premium motion graphics film (MP4, 1920x1080, 60 fps, 35 to 80 seconds) out of one sentence, about anything, be it a story or a tale, true or made up, the history of something, a launch, an explainer, a comparison, a year in numbers, an invitation, a portrait, a poem, a greeting, an advertisement, or an app of the person with its real screens. With real 3D scenes, words that slide up one after another, real pictures, a narrator, music and sound effects. No key, no account, no animation code to write, because a program on this computer leads through every step. Use it whenever somebody wants a video, film, clip, trailer, teaser, promo, explainer or motion graphics, for example "make a video about ...", "tell the story of ... as a film", "a launch film for ...", and also when they want such a film changed.';
+const command = readFileSync(join(TO, 'references/command.md'), 'utf8').split('\n---\n').slice(1).join('\n---\n').trim().replaceAll('FILM_HOME', TO), H = homedir(), at = (...p) => join(H, ...p), ours = (f) => readFileSync(f, 'utf8').includes('tools/start.mjs');
+const skill = `---\nname: film\ndescription: ${WHEN}\n---\n\n${command.replace('$ARGUMENTS', '(What the person wrote together with this command. If there was no command: what they asked for in this conversation, in their own words.)')}\n`;
+const PLACES = [ // name, the folder that shows that the tool is here, the file, its text, what is printed
+  ['shared', at(), '.agents/skills/film/SKILL.md', skill, 'every tool that reads the shared folder (Codex, Cursor, Gemini CLI, Copilot and many more)'], ['claude-code', at('.claude'), 'skills/film/SKILL.md', skill, 'Claude Code: /film'], ['cline', at('.cline'), 'skills/film/SKILL.md', skill, 'Cline: /film'],
+  ['antigravity', at('.gemini/config'), 'skills/film/SKILL.md', skill, 'Antigravity: /film'], ['opencode', at('.config/opencode'), 'commands/film.md', `---\ndescription: Makes a premium motion graphics film with voice, music and sound out of one sentence\nagent: build\n---\n\n${command}\n`, 'OpenCode: /film'],
+], OWN = ['claude-code', 'cline', 'antigravity', 'opencode'], wanted = new Set(only.map((x) => (OWN.includes(x) ? x : 'shared')));
+for (const [name, folder, file, text, what] of PLACES) { if (only.length ? !wanted.has(name) : !existsSync(folder)) continue; const f = join(folder, file); if (existsSync(f) && !ours(f)) { console.log(`note  there is another "film" already, so it stays as it is: ${f}`); continue; } mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); console.log(`OK    ${what}\n      ${f}`); }
+if (!only.length) for (const f of [at('.claude/commands/film.md'), at('.cursor/commands/film.md'), at('Documents/Cline/Workflows/film.md')]) if (existsSync(f) && ours(f)) rmSync(f); // version 1.0 put it there, and it would stand in the list twice
+console.log('\nOK    Write for example: /film the history of the bicycle\n      Or just say it: "make a film about the history of the bicycle". (In Codex: $film the history of the bicycle)\n      If a tool does not know it yet, start it again.\n');
 =====FILE tools/lib/answers.mjs accd9077630fecd3=====
 // answers.txt: the nine answers a story needs before it can become a film. Returns what is wrong with them, in plain words.
 const LABEL = /^\W*(the |a )?(page|many|turn|question|name|this is|what it does|proof|three screens|promise)\b[^:.?]{0,24}:\W*/i, count = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) ?? []).length;
@@ -3118,7 +3157,7 @@ export const fetchAll = async (title, files) => {
   for (const [f, h] of open) { closeSync(h); const ok = statSync(`${f.to}.part`).size === f.size && (!f.sha256 || (await sum(`${f.to}.part`)) === f.sha256); rmSync(`${f.to}.part.json`, { force: true }); if (!ok) { rmSync(`${f.to}.part`, { force: true }); say.stop(`${f.url} arrived damaged or has been changed`, 'run the same command again. If it happens twice, the file on the server is no longer the one this kit was tested with'); } renameSync(`${f.to}.part`, f.to); }
   if (total > 2e7) tell();
 };
-=====FILE tools/lib/film.ts 133716f31ec8a376=====
+=====FILE tools/lib/film.ts 60e4dcd31b845016=====
 // film.json: what it may contain, and every mistake that can be found before a frame is drawn. A message always says
 // where the mistake is and what to do about it.
 import { existsSync, readFileSync } from 'node:fs';
@@ -3128,6 +3167,8 @@ import { form, group } from './form.mjs';
 import { readJson } from './json.mjs';
 // @ts-ignore
 import { command, get } from './place.mjs';
+// @ts-ignore
+import { idea } from './idea.mjs';
 // @ts-ignore
 import { fits, long } from './kinds.mjs';
 // @ts-ignore
@@ -3180,6 +3221,8 @@ type Taken = { file: string; title: string; what?: string; year?: number; whole?
 /** The real things that were fetched for this film (npm run things). */
 export const taken = (): { symbol?: Taken; logo?: Taken; pages: Taken[]; pictures: Taken[]; /** fetched with npm run photo */ more: Taken[] } => { const t = existsSync('data/things.json') ? JSON.parse(readFileSync('data/things.json', 'utf8')) : {}; return { pages: [], pictures: [], ...t.taken, more: t.more ?? [] }; };
 const wish = existsSync('wish.txt') ? readFileSync('wish.txt', 'utf8') : '';
+/** A story may make up its numbers: its people are made up as well. */
+const tale = existsSync('idea.txt') && idea(readFileSync('idea.txt', 'utf8')).v.kind === 'story';
 /** The length the wish asks for, in seconds, or 0. */
 export const asked = (): number => long(wish);
 /** What they prove by themselves: the year and the words that stand with a picture, the headline of a page. */
@@ -3289,14 +3332,14 @@ export const readFilm = (): FilmFile => {
     R.forEach((l, i) => { if (l.do === 'symbol' && [...t.pages, ...t.pictures, ...t.more].some((x) => !x.sign && x.file === l.image)) bad(`room line ${i + 1}`, `"${l.image}" is a photograph and no symbol`, t.symbol ? `the symbol is "image": "${t.symbol.file}". A photograph belongs into "do": "photos"` : 'show it with "do": "photos"', t.symbol && [`room.${i + 1}.image`, t.symbol.file]); });
     if (t.symbol && !t.symbol.own && !f.not_by && !/^\W*8[.):].*\bthe person\b/im.test(existsSync('idea.txt') ? readFileSync('idea.txt', 'utf8') : '') && used(t.symbol)) bad('not_by', 'is missing: the film shows the symbol of somebody else', 'write whose it is, and the last picture says that the film is not by them: "not_by": "Google". If the person works for them: answer 8 in idea.txt is then "the person"');
   }
-  if (scenes) { // what the voice says must be a number of the facts; rounding and the years between two dates are fine
+  if (scenes && !tale) { // what the voice says must be a number of the facts; rounding and the years between two dates are fine
     const all = [...(f.facts ?? []).map((x) => x.claim ?? ''), f.name, proof()].join(' ; '), known = [...([...numbers(all), ...spoken(all)] as { v: number }[]).map((x) => x.v), ...(/%|\bpercent\b/i.test(all) ? [100] : [])] /* percent means: of a hundred */, years = [...known.filter((v) => v > 1000 && v < 2101), new Date().getFullYear()], apart = years.flatMap((a) => years.map((b) => Math.abs(a - b)));
     every(f).forEach(({ at, l }) => { for (const n of spoken(l.say ?? '') as { v: number; year: boolean; text: string }[]) if (n.v > 12 && !known.some((k) => (n.year ? k === n.v : Math.abs(k - n.v) <= Math.abs(k) * 0.06)) && !(n.v < 1000 && apart.some((y) => Math.abs(y - n.v) <= Math.max(1, y * 0.06)))) bad(at, `the voice says "${n.text}", and no fact has this number`, 'say the number as it stands in "facts", or take it out of the sentence. A true number that is missing there needs an entry with its page: {"claim": ..., "source": "https://..."}'); });
   }
   every(f).forEach(({ at, l }) => { const all = [l.say, shown(l), ...(l.items ?? []).flatMap((x) => [x.name, x.text, x.back]), l.answer].flat().join(' '), m = EMPTY.exec(all); if (m) bad(at, `"${m[0]}" says nothing; it could stand in any film`, 'say instead what one can see, count or feel: "It reads a whole book in a minute"'); });
   // numbers must come from somewhere
   const seen = proof();
-  for (const act of acts) f[act]?.lines.forEach((l, i) => {
+  if (!tale) for (const act of acts) f[act]?.lines.forEach((l, i) => {
     const claims = [...(f.facts ?? []).map((x) => x.claim ?? ''), seen].join(' '), said = (l.say ?? '').toLowerCase();
     const known = (n: string) => digits(claims).includes(n) || f.name.includes(n) || (numbers(claims) as { v: number }[]).some((x) => x.v === +n.replace(/,/g, '')), more = act === 'room' && scenes ? [l.number, l.ask, l.answer, l.word, ...(l.items ?? []).flatMap((x) => [x.date, x.name, x.text, x.back])].flat().filter(Boolean).join(' | ') : '';
     for (const [n, whole] of [...digits(shown(l)).map((n) => [n, shown(l)]), ...[...more.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => [m[0].replace(/,$/, ''), more.slice(0, m.index).split(' | ').pop()! + more.slice(m.index).split(' | ')[0]])]) if (!known(n) && !(numbers(claims) as { v: number }[]).some((x) => (numbers(whole) as { v: number }[]).some((y) => y.v === x.v && `${y.v}`.length >= n.replace(/\D/g, '').length)) && !problems.some((x) => x.what.startsWith(`the number ${n} has`))) bad(`${act} line ${i + 1}`, `the number ${n} has no source`, `add it to "facts", with the address or the command where everybody can see it. If you cannot say where it comes from, take the number out: never invent one`, [`facts.${(f.facts ?? []).length + 1 + problems.filter((x) => x.run?.[0].startsWith('facts.')).length}`, { claim: whole, source: TODO }]);
@@ -3347,14 +3390,14 @@ export const misformed = (file, value) => {
   const bad = group(value) ? FILES[file](value) : [{ where: 'the file', what: `is ${called(value)}, but it must be a group: { ... }`, fix: 'write it as in the example', hard: true }]; if (!bad.length) return null; const example = file.replace('.json', '.example.json');
   return `${bad.some((b) => b.hard) ? `${file} does not have the right form yet. This is the right form, for another product (${example}):\n\n${page(example)}\n\n` : ''}${bad.length} thing${bad.length > 1 ? 's' : ''} to fix in ${file}:\n\n${bad.map((b, i) => `${i + 1}. ${b.where}: ${b.what}\n    FIX: ${b.fix}`).join('\n')}`;
 };
-=====FILE tools/lib/idea.mjs f537492b0b75a878=====
+=====FILE tools/lib/idea.mjs b1ecf87724088e3a=====
 // idea.txt: what the film is, in eight short answers, and facts.txt: what is true about it, each with the page that says so.
 import { KINDS } from './kinds.mjs';
 import { numbers, prove, read, spoken } from './web.mjs';
 
 export const EIGHT = [
   ['Kind', `one word: ${Object.keys(KINDS).join(', ')}`], ['Viewer', 'who watches it, and what do they know about it already?'], ['Thought', 'the one sentence that stays in their head afterwards, at most 14 words'], ['Surprise', 'what do they not expect? A contrast works best: everybody thinks ..., but ...'],
-  ['Colour', 'the one colour of the film as #rrggbb, and why. A brand has its own colour: npm run colour -- "https://its-website.com" finds it'], ['Name', 'what stands large on the last picture, 1 to 3 words'], ['Last line', 'the small line below the name: a web address, or a place and a date'], ['Owner', 'whom does the subject belong to? "the person" when it is their own, "nobody" for a general subject, or the name of the company, for example "Google"'],
+  ['Colour', 'the one colour of the film as #rrggbb, and why. A brand has its own colour: npm run colour -- "https://its-website.com" finds it'], ['Name', 'what stands large on the last picture, 1 to 3 words'], ['Last line', 'the small line below the name: a web address, a place and a date, or a few words like "A story about going"'], ['Owner', 'whom does the subject belong to? "the person" when it is their own, "nobody" for a general subject, or the name of the company, for example "Google"'],
 ];
 const count = (s) => (s.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*/gu) ?? []).length;
 /** The answers by name, and what is wrong with them in plain words. */
@@ -3367,7 +3410,7 @@ export const idea = (text) => {
 };
 
 /** So many facts a film of this kind needs before it can be written. */
-export const LEAST = { launch: 3, history: 6, explain: 3, compare: 3, numbers: 3, invite: 1, portrait: 5, idea: 0 };
+export const LEAST = { story: 0, launch: 3, history: 6, explain: 3, compare: 3, numbers: 3, invite: 1, portrait: 5, idea: 0 };
 const TOLD = /^(told by the person|the person)\b/i;
 export const facts = (text) => text.split('\n').flatMap((l) => { const m = /^\W*(\d+)[.):]\s*(.+?)\s*\|\s*(\S.*)$/.exec(l); return m ? [{ n: +m[1], claim: m[2].trim(), source: m[3].trim().replace(/^<|>$/g, '') }] : []; });
 /** Every fact is looked up on its page. Prints the passage that proves it, so that anybody can compare. */
@@ -3464,27 +3507,29 @@ export const json = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); }
 const MADE = 'data/made.json', of = (d) => createHash('sha256').update(JSON.stringify(d)).digest('hex').slice(0, 12), about = (S, n) => (n === 'pictures' ? S.pictures : S.screens ? [{ ...S, screens: 0, pictures: 0 }, S.screens[n]] : S[n]);
 export const remember = (file, S, n) => { mkdirSync('data', { recursive: true }); writeFileSync(MADE, JSON.stringify({ ...json(MADE), [`${file} ${n}`]: of(about(S, n)) })); };
 export const outdated = (file, S, n) => { const was = json(MADE)?.[`${file} ${n}`]; return !!was && was !== of(about(S, n) ?? null); };
-=====FILE tools/lib/kinds.mjs 7906c542ff2143bb=====
-// What a wish can become: eight kinds of films, three directions for each. A direction is a storyboard: the look, the typeface
+=====FILE tools/lib/kinds.mjs 9f0a9d49971e8a30=====
+// What a wish can become: nine kinds of films, three directions for each. A direction is a storyboard: the look, the typeface
 // and the scenes in their order, each with what its line has to say. npm run draft turns one into film.json, to be filled in.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const KINDS = {
-  launch: 'something new is shown to the world, and it cannot be run on this computer',
+  story: 'a tale, made up or handed down, or something the person has lived through: somebody wants something, and something stands in the way',
+  launch: 'something new is shown to the world, or advertised, and it cannot be run on this computer',
   history: 'how something came to be: versions, years, a company, a place, an invention',
-  explain: 'how something works, or what it means',
+  explain: 'how something works or is done, what it means, or the best of something',
   compare: 'two or more things next to each other, or before and after',
   numbers: 'a result, a report, a year in figures',
   invite: 'an event, an opening, a course, a job: people should come',
   portrait: 'one person, one team, one company or one place',
-  idea: 'a feeling, an opinion, a poem, a mood; it needs no facts',
+  idea: 'a feeling, an opinion, a poem, a greeting, a thank you, a motivation; it needs no facts',
   product: "the person's own app, website or command line tool, which can be run or photographed right here",
 };
 const HEAR = [
-  ['history', /\bhistor|\bevolution|\btimeline|\bthrough the years|\bover the years|\bversions?\b|\bgenerations?\b|\bstory of\b|\bhow .* began|\borigins?\b|\bpast\b/], ['compare', /\bversus\b|\bvs\b|\bcompar|\bbetter than|\bdifference between|\bbefore and after/], ['invite', /\binvit|\bconference|\bmeet-?up|\bwedding|\bparty|\bfestival|\bworkshop|\bgrand opening|\bhiring|\bjoin us|\bevent\b|\bbirthday/],
+  ['story', /\btales?\b|\bfable|\bfairy|\blegend\b|\bmyth\b|\bbedtime|\bonce upon|\bghost|\bhorror|\b(stor(y|ies)) (about|of) (an?|two|three|how|my|our|the (little|last|old|first|lost))\b|\b(love|sad|short|funny|scary|made-up|little|true) story\b/],
+  ['history', /\bhistor|\bwar of\b|\bbattle|\brevolution\b|\bworld cup|\bevolution|\btimeline|\bthrough the years|\bover the years|\bversions?\b|\bgenerations?\b|\bstory of\b|\bhow .* began|\borigins?\b|\bpast\b/], ['compare', /\bversus\b|\bvs\b|\bcompar|\bbetter than|\bdifference between|\bbefore and after/], ['invite', /\binvit|\b(restaurant|caf[eé]|bakery|shop|store|hotel|salon)\b|\bconference|\bmeet-?up|\bwedding|\bparty|\bfestival|\bworkshop|\bgrand opening|\bhiring|\bjoin us|\bevent\b|\bbirthday/],
   ['explain', /\bexplain|\bhow (do|does|to|is|are)\b|\bwhat (is|are)\b|\bwhy\b|\bguide\b|\bintroduction to|\blearn/], ['numbers', /\breport|\bresults?\b|\bstatistic|\bnumbers\b|\brevenue|\bgrowth\b|\byear in review|\brecap/], ['product', /\bmy (app|site|website|product|tool|project|repo|cli|startup)\b|\bour (app|site|website|product|tool|project)\b|\bthis (repo|project|app|tool)\b/],
-  ['portrait', /\bportrait|\bbiograph|\blife of|\babout (me|him|her|my|our)\b|\btribute|\bwho (is|was)\b/], ['launch', /\blaunch|\bannounc|\breleas|\bintroduc|\btrailer|\bteaser|\bpromo|\bunveil|\bcoming soon/], ['idea', /\bpoem|\bfeeling|\bmood|\bmotivat|\binspir|\bidea\b|\bdream/],
+  ['portrait', /\bportrait|\bbiograph|\blife of|\babout (me|him|her|my|our)\b|\btribute|\bwho (is|was)\b/], ['launch', /\blaunch|\bad(vert\w*)? (for|of)\b|\bcommercial|\bannounc|\breleas|\bintroduc|\btrailer|\bteaser|\bpromo|\bunveil|\bcoming soon/], ['idea', /\bpoem|\bquote|\bgreeting|\bhappy new year|\bthank|\bcongrat|\bfeeling|\bmood|\bmotivat|\binspir|\bidea\b|\bdream/],
 ];
 /** The kind that a wish sounds like. */
 export const sounds = (wish) => HEAR.find(([, r]) => r.test(wish.toLowerCase()))?.[0] ?? 'explain';
@@ -3513,6 +3558,11 @@ const L = { // what a line of each kind looks like before it is written
 const d = (name, picture, floor, type, ...lines) => ({ name, picture, look: { floor, type }, lines: lines.map((x) => (Array.isArray(x[0]) ? x : [x])) });
 const NAMED = ['symbol', 'a sentence with the name in it'], WAVE = ['wave', 'a sentence with the name in it'], CORE = ['words', 'the thought of the film in at most 6 words'];
 export const DIRECTIONS = {
+  story: [
+    d('The one who went', 'all stay where they are, one sets off', 'night', 'classic', ['crowd', 'who it is about: what all the others did, and that this one did not'], [['photos', 'what one sees in these pictures: the one it is about, and where it begins']], ['timeline', 'how it went on, station by station', 3, 'the time, like First night'], ['maze', 'what stood in the way, and that it gave way in the end'], ['gate', 'what it found behind it: the moment in which everything turns'], ['words', 'what was different from then on, in at most 6 words']),
+    d('The long night', 'the shadow goes round, and somebody waits', 'tint', 'loud', ['time', 'how long it has lasted already, and who waits there'], [['photos', 'what one sees in these pictures: the one it is about, and what it waits for']], ['chat', 'what is asked in the worst moment, and what comes back'], ['stairs', 'what it tries, each one harder than the one before', 3], ['turned', 'three things that are not what they seemed to be'], ['words', 'the turn, in at most 6 words'], ['gate', 'what opens in the end']),
+    d('Lost and found', 'a mess, and one thing in it that somebody looks for', 'paper', 'friendly', ['order', 'what is lost in this mess, and when it shows itself'], ['wave', 'a sentence with the name of the one it is about'], [['photos', 'what one sees in these pictures: the one it is about, and what it looks for']], ['cards', 'whom it meets on the way, and what each of them says'], ['bridge', 'the step that takes courage: from where to where'], ['grow', 'what became of it'], ['words', 'the last picture of the story, in at most 6 words']),
+  ],
   launch: [
     d('The door', 'a wall opens and the light comes in', 'night', 'loud', ['gate', 'what was shut until today, and now opens'], [NAMED, CORE], [['page', 'what its makers wrote on that day, told in your words']], ['cards', 'three things it can do, named one after the other'], [['photos', 'what one sees in these pictures, and what it means for the viewer'], ['chat', 'what somebody will ask it first']], ['grow', 'who will have it soon']),
     d('The knot', 'the long way through a maze, until the walls fall', 'paper', 'modern', ['maze', 'how tiresome it was until now, and that it is simple now'], [NAMED, CORE], ['stairs', 'how it goes, step by step, each step named'], [['photos', 'what one sees in these pictures, and what it means for the viewer']], [['page', 'the sentence that proves it, told in your words'], ['number', 'the one number that proves it']], ['crowd', 'what makes it different from all the others']),
@@ -3549,10 +3599,17 @@ export const DIRECTIONS = {
     d('The way', 'the long way through a maze', 'tint', 'friendly', ['maze', 'how long the way was, and that it went straight one day'], [NAMED, ['photos', 'who that is, and what one sees in this face or this place'], ['stairs', 'the steps, each one named']], [['photos', 'what one sees in these pictures']], ['cards', 'three things that nobody expects'], [['page', 'what was written about it, told in your words'], ['number', 'the number that surprises']], ['words', 'what remains, in at most 6 words']),
   ],
   idea: [
-    d('Still', 'huge letters, then the shadow of a sundial', 'paper', 'classic', ['words', 'the first sentence, at most 6 words'], ['time', 'what goes by while nobody looks'], ['maze', 'what one looks for, and that it was near all the time'], ['words', 'the turn, in at most 6 words'], ['gate', 'what opens in the end']),
-    d('Against the stream', 'all turn the same way, one does not', 'night', 'loud', ['crowd', 'what everybody does, and that one does not'], ['words', 'what this one thinks, in at most 6 words'], ['stairs', 'how it goes on, step by step', 3], ['grow', 'how one becomes many'], ['words', 'the last sentence, at most 6 words']),
-    d('Out of the noise', 'a mess finds its order, and one word remains', 'tint', 'friendly', ['order', 'how loud everything is, and what happens when it becomes quiet'], ['wave', 'a sentence with the one word that remains'], ['bridge', 'from where to where this word leads'], ['cards', 'three small things that belong to it'], ['words', 'the last sentence, at most 6 words']),
+    d('Still', 'huge letters, then the shadow of a sundial', 'paper', 'classic', ['words', 'the first sentence, at most 6 words'], [['photos', 'what one sees in these pictures, and what it has to do with the thought']], ['time', 'what goes by while nobody looks'], ['maze', 'what one looks for, and that it was near all the time'], ['words', 'the turn, in at most 6 words'], ['gate', 'what opens in the end']),
+    d('Against the stream', 'all turn the same way, one does not', 'night', 'loud', ['crowd', 'what everybody does, and that one does not'], ['words', 'what this one thinks, in at most 6 words'], [['photos', 'what one sees in these pictures, and what it has to do with the thought']], ['stairs', 'how it goes on, step by step', 3], ['grow', 'how one becomes many'], ['words', 'the last sentence, at most 6 words']),
+    d('Out of the noise', 'a mess finds its order, and one word remains', 'tint', 'friendly', ['order', 'how loud everything is, and what happens when it becomes quiet'], ['wave', 'a sentence with the one word that remains'], [['photos', 'what one sees in these pictures, and what it has to do with the word']], ['bridge', 'from where to where this word leads'], ['cards', 'three small things that belong to it'], ['words', 'the last sentence, at most 6 words']),
   ],
+};
+
+/** A direction of one's own: a floor, letters and scenes in any order. `says`: what each scene is good for. Or what is wrong, as a text. */
+export const own = (words, says) => {
+  const FLOORS = ['paper', 'night', 'tint'], TYPES = ['modern', 'classic', 'friendly', 'loud'], odd = words.filter((x) => ![...FLOORS, ...TYPES].includes(x) && !(x in L && x in says)), scenes = words.filter((x) => x in says);
+  if (odd.length) return `"${odd.join('", "')}" is unknown here. Scenes: ${Object.keys(says).join(', ')}`; if (scenes.length < 3) return `There ${scenes.length === 1 ? 'is 1 scene' : `are ${scenes.length} scenes`}, and a film needs 5 to 7`;
+  return d('Your own', '', words.find((x) => FLOORS.includes(x)) ?? 'paper', words.find((x) => TYPES.includes(x)) ?? 'modern', ...scenes.map((k) => [k, `your sentence for: ${says[k]}`, ...(k === 'timeline' ? [3, 'the time: a year, an hour, or like First night'] : [])]));
 };
 
 const told = (p) => `${p.title} ${p.what ?? ''}`, YEAR = /\b(1[5-9]\d\d|20\d\d)\b/;
@@ -3910,7 +3967,7 @@ except OSError: pass
 for sig in (signal.SIGHUP, signal.SIGTERM, signal.SIGKILL):
     try: os.killpg(pid, sig); time.sleep(0.2); os.waitpid(pid, os.WNOHANG)
     except (ProcessLookupError, PermissionError, ChildProcessError): break
-=====FILE tools/lib/text.ts 454be68fdc06f8d8=====
+=====FILE tools/lib/text.ts 484444adbcfb1bbd=====
 // Type without a browser: how wide words are, how to break and size them so they always fit, and when each one lands.
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
@@ -3918,15 +3975,17 @@ import { FACES, type Face, type FaceName } from '../../src/faces';
 import type { Word } from '../../src/plan';
 import { aloud } from './words';
 
-type Font = { unitsPerEm: number; layout: (s: string) => { advanceWidth: number }; getVariation: (v: Record<string, number>) => Font };
+type Font = { unitsPerEm: number; layout: (s: string, features: Record<string, boolean>) => { advanceWidth: number }; getVariation: (v: Record<string, number>) => Font };
 const fk = createRequire(join(process.cwd(), 'package.json'))('fontkit') as { openSync: (f: string) => Font };
 const load = (f: Face) => fk.openSync(join(process.cwd(), 'node_modules/@fontsource-variable', f.file)); let face: Face = FACES.modern, base = load(face); const cuts = new Map<number, Font>();
 /** The typeface all widths are measured in from now on. */
 export const setFace = (name: FaceName) => { face = FACES[name]; base = load(face); cuts.clear(); };
 const weighed = (weight: number) => { let f = cuts.get(weight); if (!f) cuts.set(weight, (f = base.getVariation({ ...face.axes, wght: weight }))); return f; };
+/** The browser joins no letters (Th, ff, tt) where they are spaced by hand, as they are everywhere here, so nothing may be measured with them joined. */
+const APART = { liga: false, clig: false };
 /** Width of a word in em: multiply by the size in pixels. */
-export const em = (text: string, weight = face.weight, tracking = -0.035 + face.track) => { const f = weighed(weight); return f.layout(text).advanceWidth / f.unitsPerEm + tracking * [...text].length; };
-export const lineEm = (words: string[], weight?: number, tracking?: number, gap = 0.175) => words.reduce((s, w) => s + em(w, weight, tracking), 0) + gap * (words.length - 1);
+export const em = (text: string, weight = face.weight, tracking = -0.035 + face.track) => { const f = weighed(weight); return f.layout(text, APART).advanceWidth / f.unitsPerEm + tracking * [...text].length; };
+export const lineEm = (words: string[], weight?: number, tracking?: number, gap = 0.225 /* as src/type.tsx draws it: 0.175 and the room around the words */) => words.reduce((s, w) => s + em(w, weight, tracking), 0) + gap * (words.length - 1);
 
 /** `*word*` is written in the accent colour. */
 export const bare = (w: string) => w.replace(/\*/g, '');
@@ -3982,12 +4041,12 @@ export const guess = (say: string) => { let t = 0; const words: [string, number]
 type Cmd = { command: string; args: number[] };
 /** The outline of a word in em, "M x y L x y Q ...", y upwards, for letters that stand in the room. */
 export const outline = (text: string, weight = face.strong, tracking = -0.03 + face.track): { d: string; w: number } => {
-  const f = weighed(weight) as unknown as { unitsPerEm: number; layout: (s: string) => { glyphs: { path: { commands: Cmd[] } }[]; positions: { xAdvance: number; xOffset: number }[] } }, u = f.unitsPerEm, run = f.layout(text), out: string[] = []; let x = 0;
+  const f = weighed(weight) as unknown as { unitsPerEm: number; layout: (s: string, features: Record<string, boolean>) => { glyphs: { path: { commands: Cmd[] } }[]; positions: { xAdvance: number; xOffset: number }[] } }, u = f.unitsPerEm, run = f.layout(text, APART), out: string[] = []; let x = 0;
   run.glyphs.forEach((g, i) => { for (const { command: c, args } of g.path.commands) { const k = { moveTo: 'M', lineTo: 'L', quadraticCurveTo: 'Q', bezierCurveTo: 'C' }[c]; if (k) out.push(k, ...args.map((v, j) => `${+((j % 2 ? v : v + x + run.positions[i].xOffset) / u).toFixed(4)}`)); } x += run.positions[i].xAdvance + tracking * u; });
   return { d: out.join(' '), w: x / u - tracking };
 };
 export const strong = () => face.strong;
-=====FILE tools/lib/things.mjs 8600ff5a33abbfce=====
+=====FILE tools/lib/things.mjs 9d0b5d01d7856e08=====
 // The real things a film is about: its symbol, the pages on which it was announced, and pictures of it. What was found stands
 // in data/things.json, what was chosen in photos/, together with photos/credits.txt, which says whom to thank.
 import { execFileSync } from 'node:child_process';
@@ -4056,7 +4115,7 @@ export const describe = ({ is, x, n }) => { const no = `${n}.`.padEnd(4), f = x.
 /** All candidates on one sheet with their numbers, for everybody who can see. */
 export const sheet = async (list) => {
   const small = new Map((await files(list.filter((o) => o.x.url && o.is !== 'page').map((o) => o.x.title), 500).catch(() => [])).map((f) => [f.title, f.small])), pics = await Promise.all(list.map(async (o) => { const b = o.is === 'page' ? readFileSync(o.x.file) : o.is === 'own' ? readFileSync(o.x.file) : small.get(o.x.title) ? await load(small.get(o.x.title)).catch(() => null) : null; return b ? `data:${type(b)};base64,${b.toString('base64')}` : ''; }));
-  const b = await headless(), p = await b.newPage({ viewport: { width: 1600, height: 900 } }); await p.setContent(`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><body style="margin:0;padding:18px;background:#dcdad3;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;font:600 26px sans-serif">${list.map((o, i) => `<div style="position:relative;height:250px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="${pics[i]}" style="max-width:94%;max-height:236px;object-fit:contain"><b style="position:absolute;left:0;top:0;background:#141413;color:#fff;padding:5px 13px">${o.n}</b></div>`).join('')}</body>`);
+  const b = await headless(), p = await b.newPage({ viewport: { width: 1600, height: 900 } }); await p.setContent(`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'"><body style="margin:0;padding:18px;background:#dcdad3;display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:16px;font:600 26px sans-serif">${list.map((o, i) => `<div style="position:relative;height:250px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="${pics[i]}" style="max-width:94%;max-height:236px;object-fit:contain"><b style="position:absolute;left:0;top:0;background:#141413;color:#fff;padding:5px 13px">${o.n}</b></div>`).join('')}</body>`);
   await p.waitForTimeout(400); await p.locator('body').screenshot({ path: 'data/found/choice.jpg', type: 'jpeg', quality: 85 }); await b.close(); return 'data/found/choice.jpg';
 };
 const type = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'image/jpeg' : b[0] === 0x89 && b[1] === 0x50 ? 'image/png' : b.subarray(8, 12).toString() === 'WEBP' ? 'image/webp' : /^\s*(<\?xml|<!--|<!DOCTYPE|<svg)/i.test(b.subarray(0, 300).toString()) ? 'image/svg+xml' : null), END = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/svg+xml': 'svg' };
@@ -4075,7 +4134,7 @@ export const fetched = async ({ is, x }) => {
 export const CHOOSE = ['The symbol comes by itself. Choose 2 to 5 more by their numbers: one page on which the most important thing was announced, and pictures of what your facts tell.', 'Read what stands below a picture: it has to show what the film will say. Of two that show the same take one. For a history take different years, for a person at least one portrait.', 'If something important is missing: npm run things -- of "the name of its Wikipedia article". If the film is better without real pictures: npm run things -- none "why"'];
 /** What was fetched, file by file and in words: for whoever writes the film and cannot see it. */
 export const shelf = () => {
-  const { taken: k, more = [] } = things() ?? {}, cut = (x, n) => (x.split(' ').length > n ? `${x.split(' ').slice(0, n).join(' ')} ...` : x); if (!k) return '';
+  const { taken: k = { pages: [], pictures: [] }, more = [] } = things() ?? {}, cut = (x, n) => (x.split(' ').length > n ? `${x.split(' ').slice(0, n).join(' ')} ...` : x);
   return [k.symbol && `${k.symbol.file}: the symbol${k.symbol.whose ? ` of ${k.symbol.whose}` : ''}`, k.logo && k.logo.file !== k.symbol?.file && `${k.logo.file}: the logo. It comes on the last picture by itself`, ...k.pages.map((p) => `${p.file}: the page "${p.title}" of ${p.host}. On it stands:\n${rows(json(p.file.replace(/\.jpg$/, '.json'))?.words ?? []).filter((r) => r.text.split(' ').length > 2).sort((a, b) => b.s - a.s).slice(0, 10).map((r) => `     ${cut(r.text, 26)}`).join('\n')}`),
     ...[...k.pictures, ...more].map((p) => `${p.file}: ${p.sign ? 'the symbol of ' : ''}${p.title}${p.what && bare(p.what) !== bare(p.title) ? `. ${p.what}` : ''}${p.year && !`${p.title} ${p.what}`.includes(p.year) ? ` (${p.year})` : ''}`)].filter(Boolean).join('\n');
 };
@@ -4217,7 +4276,7 @@ export const repaired = (command, folder, others = []) => {
   const home = [folder, ...others, ...found].filter(Boolean).find((d) => existsSync(d) && all(d)); if (!home) return null; const there = program.includes('/') ? existsSync(resolve(home, program)) : out('sh', ['-c', `command -v ${program}`], home).length > 0, dir = there ? null : whereIs(basename(program), home); if (!there && !dir) return null;
   if (dir) words[k] = from(home, join(dir, basename(program))); const start = words.join(' '); return start === command && resolve(home) === resolve(folder) ? null : { folder: from('.', home), start };
 };
-=====FILE tools/lib/wish.mjs 6bb8c3af2baa983e=====
+=====FILE tools/lib/wish.mjs 268b1a0e6000de48=====
 // From a wish to the first film.json: the idea in eight answers, the facts with their pages, the direction. Used by npm run next.
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -4227,13 +4286,14 @@ import { json } from './key.mjs';
 import { page } from './say.mjs';
 import { CHOOSE, describe, offer, shelf, things } from './things.mjs';
 
+const FREE = ['story', 'idea']; // kinds that need no facts
 const file = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : ''), again = 'Run npm run next again.';
 export const wish = file('wish.txt').trim(), what = wish ? idea(file('idea.txt')).v : {};
 /** Before there is a film.json. Comes back only for the person's own product, which has nine questions of its own. */
 export const imagine = async (to, show, done) => {
   const text = file('idea.txt'), { v, wrong } = idea(text), step = 'the idea in eight answers', like = sounds(wish);
   if (!text) { show(page('references/idea.md', '', '## Read it like a stranger')); to(step, 'write the file idea.txt', 'Read the wish above twice. What does the person really want people to feel, know or do after this film? Say it to yourself in other words.',
-    'Look the subject up before you decide: npm run find -- "words" finds pages, npm run read -- "address" shows one, npm run read -- "address" "word" only the passages with this word. The best surprise is found there, not invented, and it has to be true. (Skip this when it is about something only the person knows.)',
+    'Look the subject up before you decide: npm run find -- "words" finds pages, npm run read -- "address" shows one, npm run read -- "address" "word" only the passages with this word. The best surprise is found there, not invented, and it has to be true. (Skip this when you make a story up, or when it is about something only the person knows.)',
     `Write idea.txt: eight lines, each beginning with its number.\n${EIGHT.map(([name, ask], i) => `         ${i + 1}. ${name}: ${ask}`).join('\n')}\n         These are the kinds:\n${Object.entries(KINDS).map(([k, s]) => `           ${k}: ${s}`).join('\n')}\n         The wish sounds like "${like}". Take another kind if that is wrong.\n         For "product" write only the first line: 1. Kind: product. Nine other questions follow then.`, 'Ask the person only if the wish can mean two quite different films, or if something is missing that only they can know and the film needs: the name of their shop, the day, the time, the place. Then stop here, ask for all of it in one short message, and write their answer into wish.txt, below the wish. Never make such a thing up. Everything else you decide yourself, boldly.', again); }
   if (v.kind === 'product') { done.push('the idea: a film about the person\'s own product'); return; }
   if (wrong.length) { console.log(`idea.txt is not finished:\n${wrong.map((w) => `  - ${w}`).join('\n')}\n`); to(step, 'correct idea.txt', 'Change the lines named above. Every answer stands on one line of its own and begins with its number: 1. ... 2. ... 3. ...', again); }
@@ -4245,16 +4305,19 @@ export const imagine = async (to, show, done) => {
     'What only the person can know (their own date, place, price) has this source: | told by the person. It must stand in wish.txt. If they told you in the chat, add their words to wish.txt.', again);
   if (known) { const r = await proven(known, v.kind, wish); if (r.wrong.length) { console.log(`${r.wrong.length} thing${r.wrong.length > 1 ? 's' : ''} to fix in facts.txt:\n\n${r.wrong.map((w, i) => `${i + 1}. ${w}`).join('\n')}\n`); to(facts, 'correct facts.txt', 'Do what stands above. The other facts are proven and stay as they are.', again); }
     done.push(`${r.all.length} facts, each of them found on its page`); show(`# Your facts, and the passages that prove them. Compare them once: where a passage says something else, correct facts.txt\n\n${r.shown.join('\n')}`); }
-  if (v.kind !== 'idea') { // ---- what it really looks like: nobody believes a film about a real thing that never shows it
+  if (FREE.includes(v.kind)) { // ---- a story or a poem has no symbol and no page, but it wants to be seen as well
+    const t = things() ?? {}, has = [...(t.more ?? []), ...(t.taken?.pictures ?? [])], seen = 'the pictures'; if (has.length < 2 && !t.none) to(seen, 'npm run photo -- "red fox snow"   (with your own words)', `Real photographs and paintings make this film rich; without them it is only paper and words. ${has.length ? `There is one already: ${has[0].file}. ` : ''}Choose 3 to 5, all of one kind and one mood, so that they look like one film: the one it is about, the place where it begins, the place where it ends.`,
+      'The command lists free pictures of what you name, one or two plain words for something one can see, and puts them onto one sheet: look at it before you choose. For an old tale paintings are best: npm run photo -- "Icarus painting". The same command with a number at its end fetches one: npm run photo -- "red fox snow" 2', 'A picture of a real person never plays a person of a made-up story: take animals, places, things, hands, figures seen from behind, or paintings.', 'If the story is the person\'s own, their own pictures are better than all others: npm run things shows the ones that lie beside the folder of the film.', 'Is the film better without pictures? npm run things -- none "why"', again);
+    done.push(t.none ? `no pictures: ${t.none}` : `${has.length} pictures`); } else { // ---- what it really looks like: nobody believes a film about a real thing that never shows it
     const t = things(), real = 'the real things'; if (!t?.symbols) to(real, 'npm run things', 'This film is about something real, so people want to see it: its symbol, the page on which it was announced, pictures of it. The command looks for all of that where it may be used, and lists it with numbers.', 'Then choose from its list, with the command that stands at its end.', again);
     if (!t.taken) { console.log(`${offer(t).map(describe).join('\n')}\n`); to(real, 'npm run things -- take 3 5 6   (with your numbers from the list above)', ...CHOOSE, again); }
     done.push(t.none ? `no real pictures: ${t.none}` : `the real things: ${[t.taken.symbol && 'the symbol', t.taken.pages.length && `${t.taken.pages.length} page${t.taken.pages.length > 1 ? 's' : ''}`, t.taken.pictures.length && `${t.taken.pictures.length} picture${t.taken.pictures.length > 1 ? 's' : ''}`].filter(Boolean).join(', ')}`); }
   console.log(`${spawnSync(process.execPath, ['tools/draft.mjs'], { encoding: 'utf8' }).stdout.split('\nOK ')[0].trim()}\n`);
-  to('the direction', 'npm run draft -- A   (or B, or C)', `Choose the direction above whose first picture fits the surprise best: "${v.surprise}". Do not simply take the first one.${before().length ? ' Two films in a row should not look alike: compare it with the last films above.' : ''}`, 'Run the command with your letter. It writes film.json: the form is right, and in every place that is still empty it says what belongs there.', again);
+  to('the direction', 'npm run draft -- A   (or B, or C, or your own)', `Choose the direction above whose first picture fits the surprise best: "${v.surprise}". Do not simply take the first one, and if you see a better film in your mind than all three, make your own.${before().length ? ' Two films in a row should not look alike: compare it with the last films above.' : ''}`, 'Run the command with your letter. It writes film.json: the form is right, and in every place that is still empty it says what belongs there.', again);
 };
 /** The draft is there, but nobody has written it yet. */
 export const fill = (to, show) => { const text = file('film.json'), n = (text.match(/\bTODO\b/g) ?? []).length; if (n < 10) return;
-  show(page('references/scenes.md'), `# idea.txt\n\n${file('idea.txt').trim()}`, ...(file('facts.txt') ? [`# facts.txt: the only numbers, dates and names that may stand in the film\n\n${file('facts.txt').trim()}`] : []), ...(shelf() ? [`# The real things in photos/. In the draft they stand in their places already\n\n${shelf()}\n\nSay only what one really sees on a picture. The marker of \"page\" runs only over words that stand on this page: copy them from above.`] : []), `# film.json: the draft\n\n${text.trim()}`);
+  show(page('references/scenes.md'), `# idea.txt\n\n${file('idea.txt').trim()}`, ...(file('facts.txt') ? [`# facts.txt: the only numbers, dates and names that may stand in the film\n\n${file('facts.txt').trim()}`] : []), ...(shelf() ? [`# The real things in photos/. ${FREE.includes(what.kind) ? 'In the draft they stand anywhere: put each one where your text needs it' : 'In the draft they stand in their places already'}\n\n${shelf()}\n\nSay only what one really sees on a picture. The marker of \"page\" runs only over words that stand on this page: copy them from above.`] : []), `# film.json: the draft\n\n${text.trim()}`);
   to('the film in words', 'write film.json again, as a whole', `Keep its form and put your own words in all ${n} places where TODO stands. What stands after TODO says what belongs there; it must not stay.`, 'Write the "say" texts first, one after the other, as one story that is told to one person: each sentence follows from the one before. Then take the words for "show" out of them.',
     '"say" is what is spoken: one sentence of 5 to 12 words, numbers as words. "show" is what stands on the screen: 2 to 5 of the same words, one or two of them between * for the colour.', 'You may leave a scene out, or put another one from the list above in its place, when it tells your thought better. 5 to 7 scenes, no picture twice, the first one a picture and not a list.', ...(before().length ? [`The last film here had ${before()[0].scenes.join(', ')}. Where another scene tells your thought just as well, take that one.`] : []), `${again} It checks every rule and names each mistake together with its repair, so do not read the programs in tools/ and src/ for this: everything that counts stands above.`); };
 /** Facts that came into film.json later are looked up as well. */
@@ -4518,17 +4581,19 @@ if (!same(json('data/previewed.json')) && !same(last)) to('the preview', 'npm ru
 if (!same(last) || !existsSync(last.file)) { show(page('references/steps.md', '# How to change a film', '## Step 8')); to('the film', 'npm run film', wish ? 'Start it now. If the person wants a change meanwhile, make it as shown above, and run npm run next instead.' : 'Start it when the person says that the preview is right. If they want a change, make it as shown above, and run npm run next instead.', `It takes longest. ${wait}`, again); } done.push(`the film: ${last.file}`);
 const ok = json('data/verified.json'); if (!same(ok) || !ok.ok) to('the final check', 'npm run verify', 'Every line must say PASS. A FAIL says what to do.', again); done.push('all checks passed');
 for (const d of done) console.log(`  [x] ${d}`); console.log(`\nOK    finished: ${last.file}\n      Give the person this file, and tell them in a few plain sentences:\n\n${page('references/steps.md', '- what the film shows', '## What the kit cannot do')}`);
-=====FILE tools/photo.mjs e4f62deac1807886=====
+=====FILE tools/photo.mjs 5fd4d3bf9bc512b1=====
 // npm run photo -- "what it shows": more free pictures, by words, from Wikimedia Commons. Without a number it lists what there
-// is; with a number it fetches that one into photos/ and notes whom to thank. What a film is about: see npm run things.
+// is and puts it onto one sheet to look at; with a number it fetches that one into photos/ and notes whom to thank. What a film
+// is about: see npm run things.
+import { mkdirSync } from 'node:fs';
 import { search, usable } from './lib/commons.mjs';
 import { say } from './lib/say.mjs';
-import { describe, fetched, keep, things } from './lib/things.mjs';
+import { describe, fetched, keep, sheet, things } from './lib/things.mjs';
 
 const args = process.argv.slice(2), n = /^\d+$/.test(args.at(-1) ?? '') && args.length > 1 ? +args.pop() : 0, q = args.join(' ').trim(); if (!q) say.stop('There are no words to look for', 'for example: npm run photo -- "safety bicycle 1885"');
 const all = (await search(q).catch((e) => say.stop(`Wikimedia Commons does not answer (${e.message})`, 'wait a minute and run the same command again'))).filter(usable).sort((a, b) => b.free - a.free).slice(0, 8);
 if (!all.length) say.stop(`There is no free picture for "${q}" that is large enough`, `take one or two plain words for one thing one can see: npm run photo -- "${q.split(/\s+/).slice(0, 2).join(' ')}". For the subject of the film itself npm run things finds more`);
-if (!n) { console.log(all.map((x, i) => `${describe({ is: 'picture', x, n: i + 1 })}\n      ${x.page}`).join('\n')); say.done(`fetch one: npm run photo -- "${q}" 1`); process.exit(0); }
+if (!n) { const list = all.map((x, i) => ({ is: 'picture', x, n: i + 1 })); mkdirSync('data/found', { recursive: true }); const seen = await sheet(list).catch(() => ''); console.log(list.map((o) => `${describe(o)}\n      ${o.x.page}`).join('\n')); say.done(`${seen ? `on one sheet, with their numbers: ${seen}. Look at it before you choose.\n      ` : ''}Fetch one: npm run photo -- "${q}" 1`); process.exit(0); }
 const x = all[n - 1]; if (!x) say.stop(`There are only ${all.length} pictures`, `npm run photo -- "${q}" shows them`); const f = await fetched({ is: 'picture', x }).catch((e) => say.stop(`It could not be fetched: ${e.message.split('\n')[0]}`, 'wait a minute and run the same command again')); if (!f) say.stop('This picture cannot be fetched', 'take another number');
 const t = things() ?? {}; keep({ ...t, more: [...(t.more ?? []), f] }); say.done(`${f.file}: ${f.title}. In film.json: "image": "${f.file}". Whom to thank stands in photos/credits.txt`);
 =====FILE tools/plan.mjs 3720c650b6304637=====
@@ -5241,7 +5306,7 @@ if (track.url && !existsSync(`public/music/${music}.mp3`)) say.stop(`The music c
 if (track.file && !existsSync(track.file)) say.stop(`The music file ${track.file} is gone`, 'put it back, or choose another track in film.json');
 const r = spawnSync(...uv('tools/sound.py'), { stdio: 'inherit' });
 if (r.error) say.stop('Python\'s runner uv is not installed', 'run: npm run doctor'); if (cut(r)) say.stop('The mix was stopped from outside, most likely because the memory of this computer was full', 'close programs you do not need, then run the same command again'); if (r.status !== 0) say.stop('The mix was not finished; the reason is printed above', 'if it says that a package could not be downloaded, check the internet and run the same command again'); if (!lost.length) writeFileSync('data/mixed.json', JSON.stringify({ key: soundKey() })); say.done('the sound is mixed: public/audio/mix.wav');
-=====FILE tools/sound.py e3b985890c0496dd=====
+=====FILE tools/sound.py 8c0300c0c8619e34=====
 # /// script
 # requires-python = "==3.12.*"
 # dependencies = ["numpy==2.5.5", "scipy==1.18.1", "soundfile==0.14.0", "pyloudnorm==0.2.0"]
@@ -5469,6 +5534,9 @@ def effects():
 def limit(x, ceiling=-1.2):  # look-ahead limiter on the true (4x oversampled) peak
     pk = np.abs(ss.resample_poly(x, 4, 1, axis=0)).max(1)[: len(x) * 4]; e = pk[: len(pk) // (HOP * 4) * HOP * 4].reshape(-1, HOP * 4).max(1); g = np.minimum(1, db(ceiling) / np.maximum(e, 1e-9)); w = 7
     g = np.array([g[max(0, i - w): i + w + 1].min() for i in range(len(g))]); k = np.hanning(2 * w + 1); g = np.convolve(np.pad(g, w, mode='edge'), k / k.sum(), 'valid'); return x * ride(g, len(x))[:, None], 20 * np.log10(g.min())
+def packed(x):  # the highest true peak after the compression to AAC that the film gets: it can lie above that of the mix
+    go = lambda i, *a: subprocess.run(['ffmpeg', '-v', 'error', *a, '-'], input=i, capture_output=True, check=True).stdout; raw = ['-f', 'f32le', '-ar', str(SR), '-ac', '2']
+    y = np.frombuffer(go(go(x.astype(np.float32).tobytes(), *raw, '-i', '-', '-c:a', 'aac', '-b:a', '320k', '-f', 'adts'), '-f', 'aac', '-i', '-', *raw), np.float32).reshape(-1, 2); return 20 * np.log10(np.abs(ss.resample_poly(y, 4, 1, axis=0)).max() + 1e-9)
 if __name__ == '__main__':
     lufs = pyln.Meter(SR).integrated_loudness; level = lambda x, want, part=None: x * db(want - lufs(x if part is None else part)) if np.abs(x).max() > 1e-5 else x
     v, m, f = voice(), music(), effects(); v = level(v, -16.5); m = level(m, -17.0, m[max(0, int(T3 * SR)): int(CARD * SR)])
@@ -5478,7 +5546,12 @@ if __name__ == '__main__':
     mid = ss.sosfiltfilt(ss.butter(1, [320, 5200], 'bandpass', fs=SR, output='sos'), m, axis=0); m = (m - mid) * db(ride(-5.0 * lead, N))[:, None] + mid * db(ride(-8.5 * lead, N))[:, None]
     f = f * db(ride(-2.0 * lead, N))[:, None]
     hum = filt(noise(N, 2), 'low', 900, 1); hum *= db(-64 - lev(hum)); mix = v + m + f + hum; mix = mix * db(ride(squeeze(follow(mix, 12, 180), -13, 1.8), N))[:, None]
-    g = -14.2 - lufs(mix); out, red = limit(mix * db(g)); g2 = -14.2 - lufs(out); out, red = limit(mix * db(g + g2)); out = edges(out, 0.002, 0.03); os.makedirs('public/audio', exist_ok=True)
+    g = -14.2 - lufs(mix); out, red = limit(mix * db(g)); g2 = -14.2 - lufs(out); top = -1.2
+    for _ in range(4):
+        out, red = limit(mix * db(g + g2), top); out = edges(out, 0.002, 0.03); over = packed(out) + 1
+        if over <= 0: break
+        top -= over + 0.1
+    os.makedirs('public/audio', exist_ok=True)
     for n, x in (('voice', v), ('music', m), ('effects', f)): sf.write(f'public/audio/{n}.wav', (x * db(g + g2)).astype(np.float32), SR, subtype='FLOAT')
     sf.write('public/audio/mix.wav', out, SR, subtype='PCM_24'); tp = 20 * np.log10(np.abs(ss.resample_poly(out, 4, 1, axis=0)).max()); part = lambda x: f'{lufs(x * db(g + g2)):.1f}' if np.abs(x).max() > 1e-5 else 'none'
     print(f'mix {lufs(out):.1f} LUFS, true peak {tp:.2f} dBTP, limiter at most {red:.1f} dB, {len(out) / SR:.2f} s | voice {part(v)}, music {part(m)}, effects {part(f)} LUFS')
@@ -5945,12 +6018,12 @@ for seed in map(int, sys.argv[1:]):
   },
   "include": ["src", "tools/*.ts"]
 }
-=====FILE tools/manifest.json 401d880289ffb966=====
+=====FILE tools/manifest.json 86478b0e790b8d8d=====
 {
  ".gitignore": "1bece6ebb6a38f6f",
  ".npmrc": "1fcdedf84a965a31",
  "film.example.json": "fa62b3e04865c515",
- "package.json": "961674b1c0bceb51",
+ "package.json": "3a7b77a42da81ece",
  "sample/demo/stillup": "709a94ba3f60d646",
  "sample/stillup.mjs": "9934b2d03d9556f9",
  "shots.example.json": "b7251282b84b3dc2",
@@ -5979,23 +6052,23 @@ for seed in map(int, sys.argv[1:]):
  "tools/assets.mjs": "69d3d0f67ae448ed",
  "tools/colour.mjs": "ae51d31bcd6fbfb6",
  "tools/doctor.mjs": "0075b719ef07a048",
- "tools/draft.mjs": "fabf204bfc8973d9",
+ "tools/draft.mjs": "945cfbe9862a0d41",
  "tools/effects.json": "0863581500dcca6c",
  "tools/example.mjs": "e5a2fb794f99a217",
  "tools/find.mjs": "daca6297816d0bf3",
- "tools/install.mjs": "12b3ac59c5969176",
+ "tools/install.mjs": "9d9196043e8222ab",
  "tools/lib/answers.mjs": "accd9077630fecd3",
  "tools/lib/browser.mjs": "00813cea98b8a598",
  "tools/lib/commons.mjs": "e15a2a08ccf21184",
  "tools/lib/cues.ts": "cb81f29b114f744f",
  "tools/lib/fetch.mjs": "fde9d039bd6ad803",
- "tools/lib/film.ts": "133716f31ec8a376",
+ "tools/lib/film.ts": "60e4dcd31b845016",
  "tools/lib/form.mjs": "7dd46f20c5dae1e0",
- "tools/lib/idea.mjs": "f537492b0b75a878",
+ "tools/lib/idea.mjs": "b1ecf87724088e3a",
  "tools/lib/job.mjs": "6bd67dc4fe362126",
  "tools/lib/json.mjs": "740091f620bf9423",
  "tools/lib/key.mjs": "67fc4f4719b0f053",
- "tools/lib/kinds.mjs": "7906c542ff2143bb",
+ "tools/lib/kinds.mjs": "9f0a9d49971e8a30",
  "tools/lib/kit.mjs": "419eaed59f19ccf3",
  "tools/lib/machine.mjs": "9dd4a7ab76dcd806",
  "tools/lib/models.mjs": "ea918f0724c6daeb",
@@ -6006,19 +6079,19 @@ for seed in map(int, sys.argv[1:]):
  "tools/lib/say.mjs": "3d2dae40a13607e9",
  "tools/lib/stage.ts": "64d709427aa0323f",
  "tools/lib/terminal.py": "7ceef0d43ac4a578",
- "tools/lib/text.ts": "454be68fdc06f8d8",
- "tools/lib/things.mjs": "8600ff5a33abbfce",
+ "tools/lib/text.ts": "484444adbcfb1bbd",
+ "tools/lib/things.mjs": "9d0b5d01d7856e08",
  "tools/lib/voices.mjs": "3479a5f781b3f0b1",
  "tools/lib/web.mjs": "18dcbcc20c1a2bcc",
  "tools/lib/webpage.mjs": "22bb593371b60202",
  "tools/lib/where.mjs": "38b58338e8d3ed45",
- "tools/lib/wish.mjs": "6bb8c3af2baa983e",
+ "tools/lib/wish.mjs": "268b1a0e6000de48",
  "tools/lib/words.ts": "13ca147f7fc62026",
  "tools/logo.mjs": "cffe1d1f31168f16",
  "tools/music.mjs": "3dd5db546d590179",
  "tools/music.py": "699c2dba8099e6fc",
  "tools/next.mjs": "b3fd68587db88d2c",
- "tools/photo.mjs": "e4f62deac1807886",
+ "tools/photo.mjs": "5fd4d3bf9bc512b1",
  "tools/plan.mjs": "3720c650b6304637",
  "tools/plan.ts": "c3204985306754fe",
  "tools/read.mjs": "7db8cef6b89104ad",
@@ -6029,7 +6102,7 @@ for seed in map(int, sys.argv[1:]):
  "tools/set.mjs": "795b86479a5fad3e",
  "tools/shots.mjs": "e86d746ce4bdf44e",
  "tools/sound.mjs": "dc3e03a1ca993df4",
- "tools/sound.py": "e3b985890c0496dd",
+ "tools/sound.py": "8c0300c0c8619e34",
  "tools/start.mjs": "acb8f8efbc21e1bc",
  "tools/things.mjs": "3996fcc765919799",
  "tools/tracks.json": "1afc1be2cc4194b1",
@@ -6041,12 +6114,12 @@ for seed in map(int, sys.argv[1:]):
  "tools/voice/qwen_mlx.py": "59c9559b4e78d632",
  "tools/voice/qwen_torch.py": "3f060fe6344a1b17",
  "tsconfig.json": "e8081e966d5c6a35",
- "references/changing-the-engine.md": "f5aa00ef40c5c097",
- "references/command.md": "19579e30d8dc84cb",
+ "references/changing-the-engine.md": "f43cb75781a3824e",
+ "references/command.md": "4782e51f07a42709",
  "references/credits.md": "911cf409bf94e928",
  "references/film-json.md": "80ebe6473cfb34ea",
  "references/footage.md": "5d38694bc4b3fb98",
- "references/idea.md": "972ba12a77fe8ce5",
+ "references/idea.md": "b9fdc7f2e7b303e7",
  "references/motion.md": "484ac72fd97dad22",
  "references/scenes.md": "2ecba8f6e4463bd5",
  "references/steps.md": "faebe3172d77c806",

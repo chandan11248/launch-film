@@ -64,6 +64,7 @@ data/logo.json ─────────────────────�
 | The camera stood still for two seconds in front of a photograph | the sentence was long, and there was no move until the next picture | between two moves of a scene the camera always glides on |
 | The road through the years had a bend, and its first mark lay beside it | the first year was spoken so early that the block still came from the scene before, and the line followed the block | the road is straight; the block only says how far it reaches |
 | The bar of 85 percent rose while the other number was spoken | bars rose in the order in which they stand | each one rises when its own number is spoken |
+| A name of three words stood 31 pixels beside the middle | it was measured with joined letters ("Th" as one), and the browser joins none where letters are spaced by hand; the gap between words was measured too small as well | both are measured as they are drawn: `APART` and `gap` in `tools/lib/text.ts` |
 | Letters like p pushed their line up to the one above | only that line was raised | every line above it is raised as well |
 | Three seconds of film took six minutes to draw | a web page is a very large picture, and while the marker ran it was painted and sent to the graphics chip again for each of the 64 passes of a frame | what is painted onto a surface changes once for each frame (`Math.round(t * 60)`); only things that move are different in every pass |
 | "Run it again" did not repair an empty frame | the finished parts were used again, the faulty one too | `npm run verify` throws the faulty part away, and only this part is drawn anew |
@@ -78,6 +79,7 @@ data/logo.json ─────────────────────�
 | One louder line cost four minutes of drawing | the fingerprint of the picture held the volume and the music too | it holds only what can be seen; a change of the sound takes less than a minute |
 | Some players refused the file | H.264 level 5.0 was chosen by itself | level 4.2 with 4 reference frames |
 | Loud clicks and thuds next to a soft voice | every effect was set to the same peak | effects are set by ear-weighted loudness and step back under the voice |
+| The mix was right, the film was too loud at its peaks, and mixing again changed nothing | the compression to AAC can lift a peak by half a decibel or more | the mix is compressed once as a test, and the limiter leaves as much room as is needed: `packed` in `tools/sound.py` |
 | A check said "fine" although it had measured nothing | errors were hidden | an empty measurement is a failure |
 | A hidden key was printed in a log | a whole `.env` file was shown | the kit never reads or prints `.env` |
 | A program stopped after 10 minutes in the middle of its work | the tool that ran it has a time limit | long work runs on its own and can be resumed |

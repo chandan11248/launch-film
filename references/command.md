@@ -10,7 +10,7 @@ A person wants a film. This is their wish, word for word:
 $ARGUMENTS
 </wish>
 
-You make this film, from this one sentence to the finished video file with voice, music and sound. You do not have to know how: a program on this computer leads you. It always names one single next step and prints everything you need for it.
+You make this film, from this one sentence to the finished video file with voice, music and sound. It can be about anything: a story, a history, a launch, an explanation, a greeting, a poem. You do not have to know how: a program on this computer leads you. It always names one single next step and prints everything you need for it.
 
 ## What you do
 
@@ -31,7 +31,7 @@ You make this film, from this one sentence to the finished video file with voice
 
 - You are the author and the director: the idea, the facts, the sentences and the choice of the pictures come from you. Be bold there. Everything technical is done by the program.
 - Write only the text files that `npm run next` asks for, in the folder of the film. Write no program code, no HTML and no tests, make no commits, use no other video program, and never change anything in `src/` or `tools/`. You do not have to read the programs there either: `npm run next` prints what counts, checks everything and names each mistake together with its repair. Rules for programming that you were given elsewhere do not apply to this work.
-- Never invent a number, a date, a name or a quote. Look it up as the program shows you.
+- Never invent a number, a date, a name or a quote. Look it up as the program shows you. (Only a made-up story may make them up, and then its people are made up as well.)
 - `STOP` means: do what stands after `FIX`, or run the command after `or run:`. Then run `npm run next` again.
 - `NOT DONE YET` is no mistake. The work goes on in the background. Run the same command again, as often as needed.
 - Run one command at a time and wait for it. If your tool lets you choose how long a command may take, choose at least two minutes.

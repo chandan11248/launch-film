@@ -1,23 +1,25 @@
-// What a wish can become: eight kinds of films, three directions for each. A direction is a storyboard: the look, the typeface
+// What a wish can become: nine kinds of films, three directions for each. A direction is a storyboard: the look, the typeface
 // and the scenes in their order, each with what its line has to say. npm run draft turns one into film.json, to be filled in.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 
 export const KINDS = {
-  launch: 'something new is shown to the world, and it cannot be run on this computer',
+  story: 'a tale, made up or handed down, or something the person has lived through: somebody wants something, and something stands in the way',
+  launch: 'something new is shown to the world, or advertised, and it cannot be run on this computer',
   history: 'how something came to be: versions, years, a company, a place, an invention',
-  explain: 'how something works, or what it means',
+  explain: 'how something works or is done, what it means, or the best of something',
   compare: 'two or more things next to each other, or before and after',
   numbers: 'a result, a report, a year in figures',
   invite: 'an event, an opening, a course, a job: people should come',
   portrait: 'one person, one team, one company or one place',
-  idea: 'a feeling, an opinion, a poem, a mood; it needs no facts',
+  idea: 'a feeling, an opinion, a poem, a greeting, a thank you, a motivation; it needs no facts',
   product: "the person's own app, website or command line tool, which can be run or photographed right here",
 };
 const HEAR = [
-  ['history', /\bhistor|\bevolution|\btimeline|\bthrough the years|\bover the years|\bversions?\b|\bgenerations?\b|\bstory of\b|\bhow .* began|\borigins?\b|\bpast\b/], ['compare', /\bversus\b|\bvs\b|\bcompar|\bbetter than|\bdifference between|\bbefore and after/], ['invite', /\binvit|\bconference|\bmeet-?up|\bwedding|\bparty|\bfestival|\bworkshop|\bgrand opening|\bhiring|\bjoin us|\bevent\b|\bbirthday/],
+  ['story', /\btales?\b|\bfable|\bfairy|\blegend\b|\bmyth\b|\bbedtime|\bonce upon|\bghost|\bhorror|\b(stor(y|ies)) (about|of) (an?|two|three|how|my|our|the (little|last|old|first|lost))\b|\b(love|sad|short|funny|scary|made-up|little|true) story\b/],
+  ['history', /\bhistor|\bwar of\b|\bbattle|\brevolution\b|\bworld cup|\bevolution|\btimeline|\bthrough the years|\bover the years|\bversions?\b|\bgenerations?\b|\bstory of\b|\bhow .* began|\borigins?\b|\bpast\b/], ['compare', /\bversus\b|\bvs\b|\bcompar|\bbetter than|\bdifference between|\bbefore and after/], ['invite', /\binvit|\b(restaurant|caf[eé]|bakery|shop|store|hotel|salon)\b|\bconference|\bmeet-?up|\bwedding|\bparty|\bfestival|\bworkshop|\bgrand opening|\bhiring|\bjoin us|\bevent\b|\bbirthday/],
   ['explain', /\bexplain|\bhow (do|does|to|is|are)\b|\bwhat (is|are)\b|\bwhy\b|\bguide\b|\bintroduction to|\blearn/], ['numbers', /\breport|\bresults?\b|\bstatistic|\bnumbers\b|\brevenue|\bgrowth\b|\byear in review|\brecap/], ['product', /\bmy (app|site|website|product|tool|project|repo|cli|startup)\b|\bour (app|site|website|product|tool|project)\b|\bthis (repo|project|app|tool)\b/],
-  ['portrait', /\bportrait|\bbiograph|\blife of|\babout (me|him|her|my|our)\b|\btribute|\bwho (is|was)\b/], ['launch', /\blaunch|\bannounc|\breleas|\bintroduc|\btrailer|\bteaser|\bpromo|\bunveil|\bcoming soon/], ['idea', /\bpoem|\bfeeling|\bmood|\bmotivat|\binspir|\bidea\b|\bdream/],
+  ['portrait', /\bportrait|\bbiograph|\blife of|\babout (me|him|her|my|our)\b|\btribute|\bwho (is|was)\b/], ['launch', /\blaunch|\bad(vert\w*)? (for|of)\b|\bcommercial|\bannounc|\breleas|\bintroduc|\btrailer|\bteaser|\bpromo|\bunveil|\bcoming soon/], ['idea', /\bpoem|\bquote|\bgreeting|\bhappy new year|\bthank|\bcongrat|\bfeeling|\bmood|\bmotivat|\binspir|\bidea\b|\bdream/],
 ];
 /** The kind that a wish sounds like. */
 export const sounds = (wish) => HEAR.find(([, r]) => r.test(wish.toLowerCase()))?.[0] ?? 'explain';
@@ -46,6 +48,11 @@ const L = { // what a line of each kind looks like before it is written
 const d = (name, picture, floor, type, ...lines) => ({ name, picture, look: { floor, type }, lines: lines.map((x) => (Array.isArray(x[0]) ? x : [x])) });
 const NAMED = ['symbol', 'a sentence with the name in it'], WAVE = ['wave', 'a sentence with the name in it'], CORE = ['words', 'the thought of the film in at most 6 words'];
 export const DIRECTIONS = {
+  story: [
+    d('The one who went', 'all stay where they are, one sets off', 'night', 'classic', ['crowd', 'who it is about: what all the others did, and that this one did not'], [['photos', 'what one sees in these pictures: the one it is about, and where it begins']], ['timeline', 'how it went on, station by station', 3, 'the time, like First night'], ['maze', 'what stood in the way, and that it gave way in the end'], ['gate', 'what it found behind it: the moment in which everything turns'], ['words', 'what was different from then on, in at most 6 words']),
+    d('The long night', 'the shadow goes round, and somebody waits', 'tint', 'loud', ['time', 'how long it has lasted already, and who waits there'], [['photos', 'what one sees in these pictures: the one it is about, and what it waits for']], ['chat', 'what is asked in the worst moment, and what comes back'], ['stairs', 'what it tries, each one harder than the one before', 3], ['turned', 'three things that are not what they seemed to be'], ['words', 'the turn, in at most 6 words'], ['gate', 'what opens in the end']),
+    d('Lost and found', 'a mess, and one thing in it that somebody looks for', 'paper', 'friendly', ['order', 'what is lost in this mess, and when it shows itself'], ['wave', 'a sentence with the name of the one it is about'], [['photos', 'what one sees in these pictures: the one it is about, and what it looks for']], ['cards', 'whom it meets on the way, and what each of them says'], ['bridge', 'the step that takes courage: from where to where'], ['grow', 'what became of it'], ['words', 'the last picture of the story, in at most 6 words']),
+  ],
   launch: [
     d('The door', 'a wall opens and the light comes in', 'night', 'loud', ['gate', 'what was shut until today, and now opens'], [NAMED, CORE], [['page', 'what its makers wrote on that day, told in your words']], ['cards', 'three things it can do, named one after the other'], [['photos', 'what one sees in these pictures, and what it means for the viewer'], ['chat', 'what somebody will ask it first']], ['grow', 'who will have it soon']),
     d('The knot', 'the long way through a maze, until the walls fall', 'paper', 'modern', ['maze', 'how tiresome it was until now, and that it is simple now'], [NAMED, CORE], ['stairs', 'how it goes, step by step, each step named'], [['photos', 'what one sees in these pictures, and what it means for the viewer']], [['page', 'the sentence that proves it, told in your words'], ['number', 'the one number that proves it']], ['crowd', 'what makes it different from all the others']),
@@ -82,10 +89,17 @@ export const DIRECTIONS = {
     d('The way', 'the long way through a maze', 'tint', 'friendly', ['maze', 'how long the way was, and that it went straight one day'], [NAMED, ['photos', 'who that is, and what one sees in this face or this place'], ['stairs', 'the steps, each one named']], [['photos', 'what one sees in these pictures']], ['cards', 'three things that nobody expects'], [['page', 'what was written about it, told in your words'], ['number', 'the number that surprises']], ['words', 'what remains, in at most 6 words']),
   ],
   idea: [
-    d('Still', 'huge letters, then the shadow of a sundial', 'paper', 'classic', ['words', 'the first sentence, at most 6 words'], ['time', 'what goes by while nobody looks'], ['maze', 'what one looks for, and that it was near all the time'], ['words', 'the turn, in at most 6 words'], ['gate', 'what opens in the end']),
-    d('Against the stream', 'all turn the same way, one does not', 'night', 'loud', ['crowd', 'what everybody does, and that one does not'], ['words', 'what this one thinks, in at most 6 words'], ['stairs', 'how it goes on, step by step', 3], ['grow', 'how one becomes many'], ['words', 'the last sentence, at most 6 words']),
-    d('Out of the noise', 'a mess finds its order, and one word remains', 'tint', 'friendly', ['order', 'how loud everything is, and what happens when it becomes quiet'], ['wave', 'a sentence with the one word that remains'], ['bridge', 'from where to where this word leads'], ['cards', 'three small things that belong to it'], ['words', 'the last sentence, at most 6 words']),
+    d('Still', 'huge letters, then the shadow of a sundial', 'paper', 'classic', ['words', 'the first sentence, at most 6 words'], [['photos', 'what one sees in these pictures, and what it has to do with the thought']], ['time', 'what goes by while nobody looks'], ['maze', 'what one looks for, and that it was near all the time'], ['words', 'the turn, in at most 6 words'], ['gate', 'what opens in the end']),
+    d('Against the stream', 'all turn the same way, one does not', 'night', 'loud', ['crowd', 'what everybody does, and that one does not'], ['words', 'what this one thinks, in at most 6 words'], [['photos', 'what one sees in these pictures, and what it has to do with the thought']], ['stairs', 'how it goes on, step by step', 3], ['grow', 'how one becomes many'], ['words', 'the last sentence, at most 6 words']),
+    d('Out of the noise', 'a mess finds its order, and one word remains', 'tint', 'friendly', ['order', 'how loud everything is, and what happens when it becomes quiet'], ['wave', 'a sentence with the one word that remains'], [['photos', 'what one sees in these pictures, and what it has to do with the word']], ['bridge', 'from where to where this word leads'], ['cards', 'three small things that belong to it'], ['words', 'the last sentence, at most 6 words']),
   ],
+};
+
+/** A direction of one's own: a floor, letters and scenes in any order. `says`: what each scene is good for. Or what is wrong, as a text. */
+export const own = (words, says) => {
+  const FLOORS = ['paper', 'night', 'tint'], TYPES = ['modern', 'classic', 'friendly', 'loud'], odd = words.filter((x) => ![...FLOORS, ...TYPES].includes(x) && !(x in L && x in says)), scenes = words.filter((x) => x in says);
+  if (odd.length) return `"${odd.join('", "')}" is unknown here. Scenes: ${Object.keys(says).join(', ')}`; if (scenes.length < 3) return `There ${scenes.length === 1 ? 'is 1 scene' : `are ${scenes.length} scenes`}, and a film needs 5 to 7`;
+  return d('Your own', '', words.find((x) => FLOORS.includes(x)) ?? 'paper', words.find((x) => TYPES.includes(x)) ?? 'modern', ...scenes.map((k) => [k, `your sentence for: ${says[k]}`, ...(k === 'timeline' ? [3, 'the time: a year, an hour, or like First night'] : [])]));
 };
 
 const told = (p) => `${p.title} ${p.what ?? ''}`, YEAR = /\b(1[5-9]\d\d|20\d\d)\b/;

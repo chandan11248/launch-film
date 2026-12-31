@@ -1,0 +1,5 @@
+photos/red-fox-2025-09-28-04.jpg: "Red Fox 2025 09 28 04" by Alexis Lours, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Red_Fox_2025_09_28_04.jpg
+photos/red-fox-drinking-from-a-lake-in-ge.jpg: "Red Fox drinking from a lake in Gennevilliers, France" by Alexis Lours, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), https://commons.wikimedia.org/wiki/File:Red_Fox_drinking_from_a_lake_in_Gennevilliers,_France.jpg
+photos/tawny-owl-by-andrew-3457.jpg: "Tawny Owl by Andrew 3457" by Andrew 3457, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), https://commons.wikimedia.org/wiki/File:Tawny_Owl_by_Andrew_3457.jpg
+photos/satellite-beach-florida-2438215326.jpg: "Satellite Beach, Florida - 24382153262" by Michael Seeley, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0), https://commons.wikimedia.org/wiki/File:Satellite_Beach,_Florida_-_24382153262.jpg
+photos/grass-seeds-136283307.jpg: "Grass Seeds (136283307)" by Justin Stenning, CC BY 3.0 (https://creativecommons.org/licenses/by/3.0), https://commons.wikimedia.org/wiki/File:Grass_Seeds_(136283307).jpeg

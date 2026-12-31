@@ -225,6 +225,9 @@ def effects():
 def limit(x, ceiling=-1.2):  # look-ahead limiter on the true (4x oversampled) peak
     pk = np.abs(ss.resample_poly(x, 4, 1, axis=0)).max(1)[: len(x) * 4]; e = pk[: len(pk) // (HOP * 4) * HOP * 4].reshape(-1, HOP * 4).max(1); g = np.minimum(1, db(ceiling) / np.maximum(e, 1e-9)); w = 7
     g = np.array([g[max(0, i - w): i + w + 1].min() for i in range(len(g))]); k = np.hanning(2 * w + 1); g = np.convolve(np.pad(g, w, mode='edge'), k / k.sum(), 'valid'); return x * ride(g, len(x))[:, None], 20 * np.log10(g.min())
+def packed(x):  # the highest true peak after the compression to AAC that the film gets: it can lie above that of the mix
+    go = lambda i, *a: subprocess.run(['ffmpeg', '-v', 'error', *a, '-'], input=i, capture_output=True, check=True).stdout; raw = ['-f', 'f32le', '-ar', str(SR), '-ac', '2']
+    y = np.frombuffer(go(go(x.astype(np.float32).tobytes(), *raw, '-i', '-', '-c:a', 'aac', '-b:a', '320k', '-f', 'adts'), '-f', 'aac', '-i', '-', *raw), np.float32).reshape(-1, 2); return 20 * np.log10(np.abs(ss.resample_poly(y, 4, 1, axis=0)).max() + 1e-9)
 if __name__ == '__main__':
     lufs = pyln.Meter(SR).integrated_loudness; level = lambda x, want, part=None: x * db(want - lufs(x if part is None else part)) if np.abs(x).max() > 1e-5 else x
     v, m, f = voice(), music(), effects(); v = level(v, -16.5); m = level(m, -17.0, m[max(0, int(T3 * SR)): int(CARD * SR)])
@@ -234,7 +237,12 @@ if __name__ == '__main__':
     mid = ss.sosfiltfilt(ss.butter(1, [320, 5200], 'bandpass', fs=SR, output='sos'), m, axis=0); m = (m - mid) * db(ride(-5.0 * lead, N))[:, None] + mid * db(ride(-8.5 * lead, N))[:, None]
     f = f * db(ride(-2.0 * lead, N))[:, None]
     hum = filt(noise(N, 2), 'low', 900, 1); hum *= db(-64 - lev(hum)); mix = v + m + f + hum; mix = mix * db(ride(squeeze(follow(mix, 12, 180), -13, 1.8), N))[:, None]
-    g = -14.2 - lufs(mix); out, red = limit(mix * db(g)); g2 = -14.2 - lufs(out); out, red = limit(mix * db(g + g2)); out = edges(out, 0.002, 0.03); os.makedirs('public/audio', exist_ok=True)
+    g = -14.2 - lufs(mix); out, red = limit(mix * db(g)); g2 = -14.2 - lufs(out); top = -1.2
+    for _ in range(4):
+        out, red = limit(mix * db(g + g2), top); out = edges(out, 0.002, 0.03); over = packed(out) + 1
+        if over <= 0: break
+        top -= over + 0.1
+    os.makedirs('public/audio', exist_ok=True)
     for n, x in (('voice', v), ('music', m), ('effects', f)): sf.write(f'public/audio/{n}.wav', (x * db(g + g2)).astype(np.float32), SR, subtype='FLOAT')
     sf.write('public/audio/mix.wav', out, SR, subtype='PCM_24'); tp = 20 * np.log10(np.abs(ss.resample_poly(out, 4, 1, axis=0)).max()); part = lambda x: f'{lufs(x * db(g + g2)):.1f}' if np.abs(x).max() > 1e-5 else 'none'
     print(f'mix {lufs(out):.1f} LUFS, true peak {tp:.2f} dBTP, limiter at most {red:.1f} dB, {len(out) / SR:.2f} s | voice {part(v)}, music {part(m)}, effects {part(f)} LUFS')

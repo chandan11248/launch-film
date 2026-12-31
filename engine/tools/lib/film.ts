@@ -8,6 +8,8 @@ import { readJson } from './json.mjs';
 // @ts-ignore
 import { command, get } from './place.mjs';
 // @ts-ignore
+import { idea } from './idea.mjs';
+// @ts-ignore
 import { fits, long } from './kinds.mjs';
 // @ts-ignore
 import { numbers, spoken } from './web.mjs';
@@ -59,6 +61,8 @@ type Taken = { file: string; title: string; what?: string; year?: number; whole?
 /** The real things that were fetched for this film (npm run things). */
 export const taken = (): { symbol?: Taken; logo?: Taken; pages: Taken[]; pictures: Taken[]; /** fetched with npm run photo */ more: Taken[] } => { const t = existsSync('data/things.json') ? JSON.parse(readFileSync('data/things.json', 'utf8')) : {}; return { pages: [], pictures: [], ...t.taken, more: t.more ?? [] }; };
 const wish = existsSync('wish.txt') ? readFileSync('wish.txt', 'utf8') : '';
+/** A story may make up its numbers: its people are made up as well. */
+const tale = existsSync('idea.txt') && idea(readFileSync('idea.txt', 'utf8')).v.kind === 'story';
 /** The length the wish asks for, in seconds, or 0. */
 export const asked = (): number => long(wish);
 /** What they prove by themselves: the year and the words that stand with a picture, the headline of a page. */
@@ -168,14 +172,14 @@ export const readFilm = (): FilmFile => {
     R.forEach((l, i) => { if (l.do === 'symbol' && [...t.pages, ...t.pictures, ...t.more].some((x) => !x.sign && x.file === l.image)) bad(`room line ${i + 1}`, `"${l.image}" is a photograph and no symbol`, t.symbol ? `the symbol is "image": "${t.symbol.file}". A photograph belongs into "do": "photos"` : 'show it with "do": "photos"', t.symbol && [`room.${i + 1}.image`, t.symbol.file]); });
     if (t.symbol && !t.symbol.own && !f.not_by && !/^\W*8[.):].*\bthe person\b/im.test(existsSync('idea.txt') ? readFileSync('idea.txt', 'utf8') : '') && used(t.symbol)) bad('not_by', 'is missing: the film shows the symbol of somebody else', 'write whose it is, and the last picture says that the film is not by them: "not_by": "Google". If the person works for them: answer 8 in idea.txt is then "the person"');
   }
-  if (scenes) { // what the voice says must be a number of the facts; rounding and the years between two dates are fine
+  if (scenes && !tale) { // what the voice says must be a number of the facts; rounding and the years between two dates are fine
     const all = [...(f.facts ?? []).map((x) => x.claim ?? ''), f.name, proof()].join(' ; '), known = [...([...numbers(all), ...spoken(all)] as { v: number }[]).map((x) => x.v), ...(/%|\bpercent\b/i.test(all) ? [100] : [])] /* percent means: of a hundred */, years = [...known.filter((v) => v > 1000 && v < 2101), new Date().getFullYear()], apart = years.flatMap((a) => years.map((b) => Math.abs(a - b)));
     every(f).forEach(({ at, l }) => { for (const n of spoken(l.say ?? '') as { v: number; year: boolean; text: string }[]) if (n.v > 12 && !known.some((k) => (n.year ? k === n.v : Math.abs(k - n.v) <= Math.abs(k) * 0.06)) && !(n.v < 1000 && apart.some((y) => Math.abs(y - n.v) <= Math.max(1, y * 0.06)))) bad(at, `the voice says "${n.text}", and no fact has this number`, 'say the number as it stands in "facts", or take it out of the sentence. A true number that is missing there needs an entry with its page: {"claim": ..., "source": "https://..."}'); });
   }
   every(f).forEach(({ at, l }) => { const all = [l.say, shown(l), ...(l.items ?? []).flatMap((x) => [x.name, x.text, x.back]), l.answer].flat().join(' '), m = EMPTY.exec(all); if (m) bad(at, `"${m[0]}" says nothing; it could stand in any film`, 'say instead what one can see, count or feel: "It reads a whole book in a minute"'); });
   // numbers must come from somewhere
   const seen = proof();
-  for (const act of acts) f[act]?.lines.forEach((l, i) => {
+  if (!tale) for (const act of acts) f[act]?.lines.forEach((l, i) => {
     const claims = [...(f.facts ?? []).map((x) => x.claim ?? ''), seen].join(' '), said = (l.say ?? '').toLowerCase();
     const known = (n: string) => digits(claims).includes(n) || f.name.includes(n) || (numbers(claims) as { v: number }[]).some((x) => x.v === +n.replace(/,/g, '')), more = act === 'room' && scenes ? [l.number, l.ask, l.answer, l.word, ...(l.items ?? []).flatMap((x) => [x.date, x.name, x.text, x.back])].flat().filter(Boolean).join(' | ') : '';
     for (const [n, whole] of [...digits(shown(l)).map((n) => [n, shown(l)]), ...[...more.matchAll(/\d[\d,]*(?:\.\d+)?/g)].map((m) => [m[0].replace(/,$/, ''), more.slice(0, m.index).split(' | ').pop()! + more.slice(m.index).split(' | ')[0]])]) if (!known(n) && !(numbers(claims) as { v: number }[]).some((x) => (numbers(whole) as { v: number }[]).some((y) => y.v === x.v && `${y.v}`.length >= n.replace(/\D/g, '').length)) && !problems.some((x) => x.what.startsWith(`the number ${n} has`))) bad(`${act} line ${i + 1}`, `the number ${n} has no source`, `add it to "facts", with the address or the command where everybody can see it. If you cannot say where it comes from, take the number out: never invent one`, [`facts.${(f.facts ?? []).length + 1 + problems.filter((x) => x.run?.[0].startsWith('facts.')).length}`, { claim: whole, source: TODO }]);
